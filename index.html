@@ -57,6 +57,11 @@ label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
 
 /* hero */
 .hero{background:linear-gradient(100deg,color-mix(in srgb,var(--v) 75%,#000) 0 50%,color-mix(in srgb,var(--r) 60%,#000) 50% 100%);color:#fff;position:relative}
+.shophero{position:relative;color:#fff;min-height:clamp(330px,48vw,460px);display:flex;align-items:flex-end;background:#0b0b0b url(img/shop/banner.jpg) center 35%/cover no-repeat}
+.shophero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0b0b0b 0%,rgba(11,11,11,.82) 30%,rgba(11,11,11,.25) 70%,rgba(11,11,11,.1) 100%)}
+.shophero .wrap{position:relative;width:100%}
+.shophero .kick{display:inline-block;font:700 13px Barlow,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#d9b46a;margin-bottom:8px}
+.shophero p{font-size:18px;max-width:48ch;margin:10px 0 0;color:#e4ded2}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
 .hero .id{display:flex;gap:16px;align-items:center}
@@ -384,9 +389,10 @@ footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underlin
 
 <!-- SHOP -->
 <section data-view="shop">
-  <div class="band hero"><div class="wrap" style="display:block">
+  <div class="band shophero"><div class="wrap">
+    <span class="kick">La famiglia San Miguel</span>
     <h1>Shop San Miguel</h1>
-    <p style="font-size:18px;max-width:48ch;margin:10px 0 0;color:#d8d2c6">Scegli i prodotti e invia la richiesta: ti ricontattiamo per conferma, pagamento e consegna. Nessun pagamento online.</p>
+    <p>Scegli i prodotti e invia la richiesta: ti ricontattiamo per conferma, pagamento e consegna. Nessun pagamento online.</p>
   </div></div>
   <div class="band"><div class="wrap">
     <div class="grid g3" id="prodList"></div>

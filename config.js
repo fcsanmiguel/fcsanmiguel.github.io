@@ -117,7 +117,7 @@ window.CFG = {
 
   // Dove arrivano le richieste d'ordine dello shop
   ordini: {
-    whatsapp: "",                      // numero con prefisso 39, senza + e spazi. Vuoto = gli ordini si mandano su Instagram
+    whatsapp: "393466813901",          // numero con prefisso 39, senza + e spazi. Vuoto = gli ordini si mandano su Instagram
     email: "",                         // facoltativa
     ritiro: ["Ritiro al campo dopo la partita", "Consegna a mano"]
   },
@@ -130,16 +130,13 @@ window.CFG = {
     { data: "2026-12-15", tipo: "Ufficiale", titolo: "Benvenuti nell'app del San Miguel",
       testo: "Risultati, prossime partite, classifica e marcatori arrivano da Bergamo Tornei. Qui trovate le comunicazioni della società e lo shop." },
     { data: "2026-12-10", tipo: "Shop", titolo: "Shop aperto",
-      testo: "Maglia ufficiale, felpa, t-shirt, cappello e berretto si ordinano dalla sezione Shop.",
+      testo: "Felpa, t-shirt, cappello e berretto si ordinano dalla sezione Shop.",
       link: { testo: "Vai allo shop", url: "#shop" } }
   ],
 
   // Prodotti dello shop (nessun pagamento online: si invia una richiesta)
   // taglie: lascia [] per taglia unica
   prodotti: [
-    { id: "maglia", nome: "Maglia ufficiale 2026/27", prezzo: 25, foto: "img/shop/maglia.jpg", fondo: "scuro",
-      descrizione: "La divisa da gara verde e rossa, con gli sponsor della stagione.",
-      taglie: ["S", "M", "L", "XL", "XXL"], personalizza: true },
     { id: "felpa", nome: "Felpa con zip e cappuccio", prezzo: 40, foto: "img/shop/felpa.jpg",
       descrizione: "Nera, stemma sul petto e scritta San Miguel Futbol Club sulla schiena.",
       taglie: ["S", "M", "L", "XL", "XXL"] },
