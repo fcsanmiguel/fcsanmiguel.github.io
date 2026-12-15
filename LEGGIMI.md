@@ -18,10 +18,9 @@ A mano, dal Terminale dentro la cartella `app-squadra`:
 Lo script legge solo le partite nuove: quelle già giocate restano salvate in `dati.json`.
 Scarica anche gli stemmi delle squadre avversarie in `img/squadre/`.
 
-**In automatico**: se la cartella diventa un repository GitHub, il file
-`.github/workflows/aggiorna-dati.yml` lancia lo script ogni giorno alle 8 e alle 23
-e salva le novità. Se il sito è pubblicato da quel repository (Netlify o GitHub Pages),
-l'app si aggiorna da sola.
+**In automatico** (attivo dal 15/12/2026): su GitHub il file `.github/workflows/aggiorna-dati.yml`
+lancia lo script ogni giorno alle 8 e alle 23 e ripubblica il sito. Per aggiornare subito:
+https://github.com/fcsanmiguel/fcsanmiguel.github.io/actions → "Aggiorna dati e pubblica" → "Run workflow".
 
 Nuova stagione o nuovo girone: cambia `TEAM_URL`, `TID`, `ROUND` e `GIRONE`
 in cima ad `aggiorna_dati.py`.
@@ -44,10 +43,13 @@ in cima ad `aggiorna_dati.py`.
 Dopo ogni modifica a index.html, config.js o alle immagini, aumenta la versione in `sw.js`
 (`squadra-v4` → `squadra-v5`) così i telefoni che hanno già installato l'app la aggiornano.
 
-## Metterla online (gratis)
-- Veloce: https://app.netlify.com/drop e trascina la cartella `app-squadra`
-  (in questo modo però i risultati si aggiornano solo quando ricarichi la cartella).
-- Con aggiornamento automatico: carica la cartella su GitHub e collega il repository a Netlify.
+## Dove è online
+- Indirizzo pubblico: **https://fcsanmiguel.github.io** (GitHub Pages, gratis).
+- Progetto: https://github.com/fcsanmiguel/fcsanmiguel.github.io (account GitHub `fcsanmiguel`).
+- Ogni modifica caricata su GitHub (`git push`) ripubblica il sito in circa un minuto.
+  Prima di modificare dal Mac, scarica l'ultima versione con `git pull`
+  (l'aggiornamento automatico salva i nuovi dati direttamente su GitHub).
+- Si può anche modificare `config.js` dal sito di GitHub (icona della matita): il sito si aggiorna da solo.
 
 ## Installarla sul telefono
 - **Android (Chrome):** apri il link e tocca "Installa".
