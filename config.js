@@ -117,7 +117,7 @@ window.CFG = {
 
   // Dove arrivano le richieste d'ordine dello shop
   ordini: {
-    whatsapp: "393466813901",          // numero con prefisso 39, senza + e spazi. Vuoto = gli ordini si mandano su Instagram
+    whatsapp: "393401417896",          // chi gestisce gli ordini. Prefisso 39, senza + e spazi. Vuoto = gli ordini vanno su Instagram
     email: "",                         // facoltativa
     ritiro: ["Ritiro al campo dopo la partita", "Consegna a mano"]
   },
