@@ -1,0 +1,1946 @@
+{
+ "aggiornato": "2026-12-15T17:25",
+ "fonte": "https://www.bergamotornei.com/it/team/7019/fc-san-miguel-2025/",
+ "squadra": {
+  "nome": "FC San Miguel 2025",
+  "badge": "img/squadre/1482L7Bbas16URRGQne.png",
+  "girone": "Serie C girone B"
+ },
+ "classifica": [
+  {
+   "pos": 1,
+   "squadra": "FC San Miguel 2025",
+   "badge": "img/squadre/1482L7Bbas16URRGQne.png",
+   "noi": true,
+   "pt": 26,
+   "g": 10,
+   "v": 8,
+   "n": 2,
+   "p": 0,
+   "f": 53,
+   "s": 16,
+   "dr": 37,
+   "fp": 0
+  },
+  {
+   "pos": 2,
+   "squadra": "Jolly Roger",
+   "badge": "img/squadre/1478rsF9altcF2I95aC.png",
+   "noi": false,
+   "pt": 21,
+   "g": 10,
+   "v": 7,
+   "n": 0,
+   "p": 3,
+   "f": 46,
+   "s": 22,
+   "dr": 24,
+   "fp": 0
+  },
+  {
+   "pos": 3,
+   "squadra": "G.S. Medolago",
+   "badge": "img/squadre/1473m4lcB0SLudaVIp9.png",
+   "noi": false,
+   "pt": 19,
+   "g": 10,
+   "v": 6,
+   "n": 1,
+   "p": 3,
+   "f": 39,
+   "s": 26,
+   "dr": 13,
+   "fp": 0
+  },
+  {
+   "pos": 4,
+   "squadra": "Al-Hilallio",
+   "badge": "img/squadre/1465SnUco0VZtdO5b7I.png",
+   "noi": false,
+   "pt": 17,
+   "g": 10,
+   "v": 5,
+   "n": 2,
+   "p": 3,
+   "f": 55,
+   "s": 27,
+   "dr": 28,
+   "fp": 0
+  },
+  {
+   "pos": 5,
+   "squadra": "Mandria FC",
+   "badge": "img/squadre/1479oAONZ3bezqOnI9u.png",
+   "noi": false,
+   "pt": 17,
+   "g": 10,
+   "v": 5,
+   "n": 2,
+   "p": 3,
+   "f": 29,
+   "s": 28,
+   "dr": 1,
+   "fp": 0
+  },
+  {
+   "pos": 6,
+   "squadra": "Real Briolo",
+   "badge": "img/squadre/14810mgtSB5n70P53C0.png",
+   "noi": false,
+   "pt": 17,
+   "g": 10,
+   "v": 5,
+   "n": 2,
+   "p": 3,
+   "f": 28,
+   "s": 23,
+   "dr": 5,
+   "fp": 0
+  },
+  {
+   "pos": 7,
+   "squadra": "Real Pablitos",
+   "badge": "img/squadre/1489ziQB4ZqmfMoFE7F.png",
+   "noi": false,
+   "pt": 16,
+   "g": 10,
+   "v": 5,
+   "n": 1,
+   "p": 4,
+   "f": 56,
+   "s": 30,
+   "dr": 26,
+   "fp": 0
+  },
+  {
+   "pos": 8,
+   "squadra": "CPB Comonte",
+   "badge": "img/squadre/1467qhf226FQCod5Nmq.png",
+   "noi": false,
+   "pt": 15,
+   "g": 10,
+   "v": 4,
+   "n": 3,
+   "p": 3,
+   "f": 43,
+   "s": 25,
+   "dr": 18,
+   "fp": 0
+  },
+  {
+   "pos": 9,
+   "squadra": "Fc Sabbio 2020",
+   "badge": "img/squadre/940Z8r91pQM0mcPaON.png",
+   "noi": false,
+   "pt": 6,
+   "g": 10,
+   "v": 2,
+   "n": 0,
+   "p": 8,
+   "f": 32,
+   "s": 54,
+   "dr": -22,
+   "fp": 0
+  },
+  {
+   "pos": 10,
+   "squadra": "Gruppo Mascio - GF",
+   "badge": "img/squadre/162069ENAIFQR6ZZdr7.png",
+   "noi": false,
+   "pt": 4,
+   "g": 10,
+   "v": 1,
+   "n": 1,
+   "p": 8,
+   "f": 34,
+   "s": 54,
+   "dr": -20,
+   "fp": 0
+  },
+  {
+   "pos": 11,
+   "squadra": "Pegasus - Cus Bg",
+   "badge": "img/squadre/1470um7eF3m7ra9th9Q.png",
+   "noi": false,
+   "pt": 0,
+   "g": 10,
+   "v": 0,
+   "n": 0,
+   "p": 10,
+   "f": 6,
+   "s": 116,
+   "dr": -110,
+   "fp": 0
+  }
+ ],
+ "rosa": [
+  {
+   "id": 82009,
+   "nome": "Luca Bertoli",
+   "nomeSito": "Bertoli Luca",
+   "ruolo": "Portiere",
+   "url": "https://www.bergamotornei.com/it/player/82009/luca-bertoli/",
+   "numero": 98,
+   "presenze": 3,
+   "gol": 0,
+   "eventi": {}
+  },
+  {
+   "id": 82021,
+   "nome": "Riccardo Giavarini",
+   "nomeSito": "Giavarini Riccardo",
+   "ruolo": "Portiere",
+   "url": "https://www.bergamotornei.com/it/player/82021/riccardo-giavarini/",
+   "numero": null,
+   "presenze": 8,
+   "gol": 1,
+   "eventi": {
+    "Goal": 1
+   },
+   "posMarcatoriGirone": 85,
+   "golUfficiali": 1
+  },
+  {
+   "id": 82023,
+   "nome": "Fabio Oberti",
+   "nomeSito": "Oberti Fabio",
+   "ruolo": "Portiere",
+   "url": "https://www.bergamotornei.com/it/player/82023/fabio-oberti/",
+   "numero": null,
+   "presenze": 5,
+   "gol": 0,
+   "eventi": {}
+  },
+  {
+   "id": 85001,
+   "nome": "Ruben Meli",
+   "nomeSito": "Meli Ruben",
+   "ruolo": "Portiere",
+   "url": "https://www.bergamotornei.com/it/player/85001/ruben-meli/",
+   "numero": 1,
+   "presenze": 2,
+   "gol": 0,
+   "eventi": {}
+  },
+  {
+   "id": 82012,
+   "nome": "Marco Bognini",
+   "nomeSito": "Bognini Marco",
+   "ruolo": "Difensore",
+   "url": "https://www.bergamotornei.com/it/player/82012/marco-bognini/",
+   "numero": 5,
+   "presenze": 7,
+   "gol": 0,
+   "eventi": {}
+  },
+  {
+   "id": 82022,
+   "nome": "Nicolò Goisis",
+   "nomeSito": "Goisis Nicolò",
+   "ruolo": "Difensore",
+   "url": "https://www.bergamotornei.com/it/player/82022/nicolo-goisis/",
+   "numero": 6,
+   "presenze": 8,
+   "gol": 0,
+   "eventi": {
+    "Ammonizioni": 1
+   }
+  },
+  {
+   "id": 82672,
+   "nome": "Simone Ferazzini",
+   "nomeSito": "Ferazzini Simone",
+   "ruolo": "Difensore",
+   "url": "https://www.bergamotornei.com/it/player/82672/simone-ferazzini/",
+   "numero": 3,
+   "presenze": 10,
+   "gol": 1,
+   "eventi": {
+    "Goal": 1
+   },
+   "posMarcatoriGirone": 91,
+   "golUfficiali": 1
+  },
+  {
+   "id": 84639,
+   "nome": "Alex Camozzi",
+   "nomeSito": "Camozzi Alex",
+   "ruolo": "Difensore",
+   "url": "https://www.bergamotornei.com/it/player/84639/alex-camozzi/",
+   "numero": 2,
+   "presenze": 3,
+   "gol": 0,
+   "eventi": {}
+  },
+  {
+   "id": 85039,
+   "nome": "Kevin Bonomelli",
+   "nomeSito": "Bonomelli Kevin",
+   "ruolo": "Difensore",
+   "url": "https://www.bergamotornei.com/it/player/85039/kevin-bonomelli/",
+   "numero": null,
+   "presenze": 1,
+   "gol": 1,
+   "eventi": {
+    "Goal": 1
+   },
+   "posMarcatoriGirone": 72,
+   "golUfficiali": 1
+  },
+  {
+   "id": 82010,
+   "nome": "Francesco Bianchi",
+   "nomeSito": "Bianchi Francesco",
+   "ruolo": "Centrocampista",
+   "url": "https://www.bergamotornei.com/it/player/82010/francesco-bianchi/",
+   "numero": 4,
+   "presenze": 8,
+   "gol": 13,
+   "eventi": {
+    "Goal": 13
+   },
+   "posMarcatoriGirone": 2,
+   "golUfficiali": 13
+  },
+  {
+   "id": 82014,
+   "nome": "Nicola Coglio",
+   "nomeSito": "Coglio Nicola",
+   "ruolo": "Centrocampista",
+   "url": "https://www.bergamotornei.com/it/player/82014/nicola-coglio/",
+   "numero": 12,
+   "presenze": 10,
+   "gol": 7,
+   "eventi": {
+    "Goal": 7,
+    "Ammonizioni": 1
+   },
+   "posMarcatoriGirone": 20,
+   "golUfficiali": 7
+  },
+  {
+   "id": 82024,
+   "nome": "Andrea Suardi",
+   "nomeSito": "Suardi Andrea",
+   "ruolo": "Centrocampista",
+   "url": "https://www.bergamotornei.com/it/player/82024/andrea-suardi/",
+   "numero": 14,
+   "presenze": 9,
+   "gol": 0,
+   "eventi": {
+    "Ammonizioni": 1
+   }
+  },
+  {
+   "id": 82091,
+   "nome": "Simone Sanga",
+   "nomeSito": "Sanga Simone",
+   "ruolo": "Centrocampista",
+   "url": "https://www.bergamotornei.com/it/player/82091/simone-sanga/",
+   "numero": null,
+   "presenze": 8,
+   "gol": 2,
+   "eventi": {
+    "Goal": 2,
+    "Ammonizioni": 1
+   },
+   "posMarcatoriGirone": 59,
+   "golUfficiali": 2
+  },
+  {
+   "id": 82396,
+   "nome": "Simone Micheletti",
+   "nomeSito": "Micheletti Simone",
+   "ruolo": "Centrocampista",
+   "url": "https://www.bergamotornei.com/it/player/82396/simone-micheletti/",
+   "numero": 15,
+   "presenze": 10,
+   "gol": 5,
+   "eventi": {
+    "Goal": 5
+   },
+   "posMarcatoriGirone": 31,
+   "golUfficiali": 5
+  },
+  {
+   "id": 83342,
+   "nome": "Alberto Marauta",
+   "nomeSito": "Marauta Alberto",
+   "ruolo": "Centrocampista",
+   "url": "https://www.bergamotornei.com/it/player/83342/alberto-marauta/",
+   "numero": 7,
+   "presenze": 3,
+   "gol": 0,
+   "eventi": {}
+  },
+  {
+   "id": 84627,
+   "nome": "Josip Ram",
+   "nomeSito": "Ram Josip",
+   "ruolo": "Centrocampista",
+   "url": "https://www.bergamotornei.com/it/player/84627/josip-ram/",
+   "numero": null,
+   "presenze": 6,
+   "gol": 1,
+   "eventi": {
+    "Goal": 1
+   },
+   "posMarcatoriGirone": 75,
+   "golUfficiali": 1
+  },
+  {
+   "id": 82013,
+   "nome": "Davide Coglio",
+   "nomeSito": "Coglio Davide",
+   "ruolo": "Attaccante",
+   "url": "https://www.bergamotornei.com/it/player/82013/davide-coglio/",
+   "numero": 15,
+   "presenze": 10,
+   "gol": 10,
+   "eventi": {
+    "Goal": 10,
+    "Ammonizioni": 1
+   },
+   "posMarcatoriGirone": 9,
+   "golUfficiali": 10
+  },
+  {
+   "id": 82017,
+   "nome": "Luca Colombini",
+   "nomeSito": "Colombini Luca",
+   "ruolo": "Attaccante",
+   "url": "https://www.bergamotornei.com/it/player/82017/luca-colombini/",
+   "numero": 8,
+   "presenze": 9,
+   "gol": 7,
+   "eventi": {
+    "Goal": 7
+   },
+   "posMarcatoriGirone": 19,
+   "golUfficiali": 7
+  },
+  {
+   "id": 82397,
+   "nome": "Daniel Rivellini",
+   "nomeSito": "Rivellini Daniel",
+   "ruolo": "Attaccante",
+   "url": "https://www.bergamotornei.com/it/player/82397/daniel-rivellini/",
+   "numero": null,
+   "presenze": 9,
+   "gol": 3,
+   "eventi": {
+    "Goal": 3
+   },
+   "posMarcatoriGirone": 47,
+   "golUfficiali": 3
+  },
+  {
+   "id": 84695,
+   "nome": "Marco Signorelli",
+   "nomeSito": "Signorelli Marco",
+   "ruolo": "Attaccante",
+   "url": "https://www.bergamotornei.com/it/player/84695/marco-signorelli/",
+   "numero": 11,
+   "presenze": 7,
+   "gol": 2,
+   "eventi": {
+    "Goal": 2
+   },
+   "posMarcatoriGirone": 55,
+   "golUfficiali": 2
+  }
+ ],
+ "staff": [
+  {
+   "id": 82087,
+   "nome": "Angelo Micheletti",
+   "nomeSito": "Micheletti Angelo",
+   "ruolo": "Dirigente",
+   "url": "https://www.bergamotornei.com/it/player/82087/angelo-micheletti/"
+  },
+  {
+   "id": 82856,
+   "nome": "Alessia Lorenzi",
+   "nomeSito": "Lorenzi Alessia",
+   "ruolo": "Dirigente",
+   "url": "https://www.bergamotornei.com/it/player/82856/alessia-lorenzi/"
+  },
+  {
+   "id": 82857,
+   "nome": "Elena Pedroncelli",
+   "nomeSito": "Pedroncelli Elena",
+   "ruolo": "Dirigente",
+   "url": "https://www.bergamotornei.com/it/player/82857/elena-pedroncelli/"
+  },
+  {
+   "id": 82089,
+   "nome": "Davide Scaburri",
+   "nomeSito": "Scaburri Davide",
+   "ruolo": "Allenatore",
+   "url": "https://www.bergamotornei.com/it/player/82089/davide-scaburri/"
+  },
+  {
+   "id": 82395,
+   "nome": "Marco Armando Castelli",
+   "nomeSito": "Castelli Marco Armando",
+   "ruolo": "Allenatore",
+   "url": "https://www.bergamotornei.com/it/player/82395/marco-armando-castelli/"
+  }
+ ],
+ "partite": [
+  {
+   "id": 28091,
+   "url": "https://www.bergamotornei.com/it/match/28091/fc-san-miguel-2025-real-pablitos/",
+   "giornata": 1,
+   "data": "2026-09-21",
+   "ora": "20:30",
+   "dataBreve": "lun 21 settembre",
+   "campo": "San Paolo D'Argon",
+   "casa": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "ospite": {
+    "nome": "Real Pablitos",
+    "badge": "img/squadre/1489ziQB4ZqmfMoFE7F.png"
+   },
+   "inCasa": true,
+   "stato": "giocata",
+   "punteggio": "1 - 1",
+   "golNoi": 1,
+   "golLoro": 1,
+   "esito": "N",
+   "marcatoriNoi": [
+    {
+     "nome": "Francesco Bianchi",
+     "gol": 1
+    }
+   ],
+   "marcatoriLoro": [
+    {
+     "nome": "Giorgio Pesenti",
+     "gol": 1
+    }
+   ],
+   "formazione": [
+    {
+     "id": 82010,
+     "nome": "Francesco Bianchi",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82012,
+     "nome": "Marco Bognini",
+     "eventi": {}
+    },
+    {
+     "id": 82013,
+     "nome": "Davide Coglio",
+     "eventi": {}
+    },
+    {
+     "id": 82014,
+     "nome": "Nicola Coglio",
+     "eventi": {}
+    },
+    {
+     "id": 82017,
+     "nome": "Luca Colombini",
+     "eventi": {}
+    },
+    {
+     "id": 82672,
+     "nome": "Simone Ferazzini",
+     "eventi": {}
+    },
+    {
+     "id": 82021,
+     "nome": "Riccardo Giavarini",
+     "eventi": {}
+    },
+    {
+     "id": 82022,
+     "nome": "Nicolò Goisis",
+     "eventi": {}
+    },
+    {
+     "id": 83342,
+     "nome": "Alberto Marauta",
+     "eventi": {}
+    },
+    {
+     "id": 82396,
+     "nome": "Simone Micheletti",
+     "eventi": {}
+    },
+    {
+     "id": 82023,
+     "nome": "Fabio Oberti",
+     "eventi": {}
+    },
+    {
+     "id": 82397,
+     "nome": "Daniel Rivellini",
+     "eventi": {}
+    },
+    {
+     "id": 82091,
+     "nome": "Simone Sanga",
+     "eventi": {}
+    },
+    {
+     "id": 82024,
+     "nome": "Andrea Suardi",
+     "eventi": {}
+    }
+   ]
+  },
+  {
+   "id": 28099,
+   "url": "https://www.bergamotornei.com/it/match/28099/jolly-roger-fc-san-miguel-2025/",
+   "giornata": 2,
+   "data": "2026-10-02",
+   "ora": "21:00",
+   "dataBreve": "ven 02 ottobre",
+   "campo": "Comun Nuovo Centro Sportivo",
+   "casa": {
+    "nome": "Jolly Roger",
+    "badge": "img/squadre/1478rsF9altcF2I95aC.png"
+   },
+   "ospite": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "inCasa": false,
+   "stato": "giocata",
+   "punteggio": "0 - 2",
+   "golNoi": 2,
+   "golLoro": 0,
+   "esito": "V",
+   "marcatoriNoi": [
+    {
+     "nome": "Francesco Bianchi",
+     "gol": 1
+    },
+    {
+     "nome": "Nicola Coglio",
+     "gol": 1
+    }
+   ],
+   "marcatoriLoro": [],
+   "formazione": [
+    {
+     "id": 82009,
+     "nome": "Luca Bertoli",
+     "eventi": {}
+    },
+    {
+     "id": 82010,
+     "nome": "Francesco Bianchi",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82012,
+     "nome": "Marco Bognini",
+     "eventi": {}
+    },
+    {
+     "id": 84639,
+     "nome": "Alex Camozzi",
+     "eventi": {}
+    },
+    {
+     "id": 82013,
+     "nome": "Davide Coglio",
+     "eventi": {}
+    },
+    {
+     "id": 82014,
+     "nome": "Nicola Coglio",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82672,
+     "nome": "Simone Ferazzini",
+     "eventi": {}
+    },
+    {
+     "id": 82396,
+     "nome": "Simone Micheletti",
+     "eventi": {}
+    },
+    {
+     "id": 82023,
+     "nome": "Fabio Oberti",
+     "eventi": {}
+    },
+    {
+     "id": 84627,
+     "nome": "Josip Ram",
+     "eventi": {}
+    },
+    {
+     "id": 82397,
+     "nome": "Daniel Rivellini",
+     "eventi": {}
+    },
+    {
+     "id": 82091,
+     "nome": "Simone Sanga",
+     "eventi": {}
+    },
+    {
+     "id": 82024,
+     "nome": "Andrea Suardi",
+     "eventi": {}
+    },
+    {
+     "id": 82022,
+     "nome": "Nicolò Goisis",
+     "eventi": {}
+    }
+   ]
+  },
+  {
+   "id": 28113,
+   "url": "https://www.bergamotornei.com/it/match/28113/fc-san-miguel-2025-real-briolo/",
+   "giornata": 3,
+   "data": "2026-10-05",
+   "ora": "20:30",
+   "dataBreve": "lun 05 ottobre",
+   "campo": "San Paolo D'Argon",
+   "casa": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "ospite": {
+    "nome": "Real Briolo",
+    "badge": "img/squadre/14810mgtSB5n70P53C0.png"
+   },
+   "inCasa": true,
+   "stato": "giocata",
+   "punteggio": "3 - 3",
+   "golNoi": 3,
+   "golLoro": 3,
+   "esito": "N",
+   "marcatoriNoi": [
+    {
+     "nome": "Francesco Bianchi",
+     "gol": 2
+    },
+    {
+     "nome": "Simone Sanga",
+     "gol": 1
+    }
+   ],
+   "marcatoriLoro": [
+    {
+     "nome": "Matteo Togni",
+     "gol": 1
+    },
+    {
+     "nome": "Luca Vanotti",
+     "gol": 1
+    }
+   ],
+   "formazione": [
+    {
+     "id": 82009,
+     "nome": "Luca Bertoli",
+     "eventi": {}
+    },
+    {
+     "id": 82010,
+     "nome": "Francesco Bianchi",
+     "eventi": {
+      "Goal": 2
+     }
+    },
+    {
+     "id": 82012,
+     "nome": "Marco Bognini",
+     "eventi": {}
+    },
+    {
+     "id": 84639,
+     "nome": "Alex Camozzi",
+     "eventi": {}
+    },
+    {
+     "id": 82013,
+     "nome": "Davide Coglio",
+     "eventi": {}
+    },
+    {
+     "id": 82014,
+     "nome": "Nicola Coglio",
+     "eventi": {}
+    },
+    {
+     "id": 82017,
+     "nome": "Luca Colombini",
+     "eventi": {}
+    },
+    {
+     "id": 82672,
+     "nome": "Simone Ferazzini",
+     "eventi": {}
+    },
+    {
+     "id": 82021,
+     "nome": "Riccardo Giavarini",
+     "eventi": {}
+    },
+    {
+     "id": 82022,
+     "nome": "Nicolò Goisis",
+     "eventi": {}
+    },
+    {
+     "id": 82396,
+     "nome": "Simone Micheletti",
+     "eventi": {}
+    },
+    {
+     "id": 82023,
+     "nome": "Fabio Oberti",
+     "eventi": {}
+    },
+    {
+     "id": 84627,
+     "nome": "Josip Ram",
+     "eventi": {}
+    },
+    {
+     "id": 82397,
+     "nome": "Daniel Rivellini",
+     "eventi": {}
+    },
+    {
+     "id": 82091,
+     "nome": "Simone Sanga",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 84695,
+     "nome": "Marco Signorelli",
+     "eventi": {}
+    },
+    {
+     "id": 82024,
+     "nome": "Andrea Suardi",
+     "eventi": {}
+    }
+   ]
+  },
+  {
+   "id": 28125,
+   "url": "https://www.bergamotornei.com/it/match/28125/fc-san-miguel-2025-al-hilallio/",
+   "giornata": 4,
+   "data": "2026-10-12",
+   "ora": "20:30",
+   "dataBreve": "lun 12 ottobre",
+   "campo": "San Paolo D'Argon",
+   "casa": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "ospite": {
+    "nome": "Al-Hilallio",
+    "badge": "img/squadre/1465SnUco0VZtdO5b7I.png"
+   },
+   "inCasa": true,
+   "stato": "giocata",
+   "punteggio": "5 - 1",
+   "golNoi": 5,
+   "golLoro": 1,
+   "esito": "V",
+   "marcatoriNoi": [
+    {
+     "nome": "Davide Coglio",
+     "gol": 2
+    },
+    {
+     "nome": "Nicola Coglio",
+     "gol": 2
+    },
+    {
+     "nome": "Riccardo Giavarini",
+     "gol": 1
+    }
+   ],
+   "marcatoriLoro": [
+    {
+     "nome": "Filippo Agazzi",
+     "gol": 1
+    }
+   ],
+   "formazione": [
+    {
+     "id": 82009,
+     "nome": "Luca Bertoli",
+     "eventi": {}
+    },
+    {
+     "id": 82010,
+     "nome": "Francesco Bianchi",
+     "eventi": {}
+    },
+    {
+     "id": 82012,
+     "nome": "Marco Bognini",
+     "eventi": {}
+    },
+    {
+     "id": 84639,
+     "nome": "Alex Camozzi",
+     "eventi": {}
+    },
+    {
+     "id": 82013,
+     "nome": "Davide Coglio",
+     "eventi": {
+      "Goal": 2
+     }
+    },
+    {
+     "id": 82014,
+     "nome": "Nicola Coglio",
+     "eventi": {
+      "Goal": 2
+     }
+    },
+    {
+     "id": 82017,
+     "nome": "Luca Colombini",
+     "eventi": {}
+    },
+    {
+     "id": 82672,
+     "nome": "Simone Ferazzini",
+     "eventi": {}
+    },
+    {
+     "id": 82021,
+     "nome": "Riccardo Giavarini",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82022,
+     "nome": "Nicolò Goisis",
+     "eventi": {}
+    },
+    {
+     "id": 83342,
+     "nome": "Alberto Marauta",
+     "eventi": {}
+    },
+    {
+     "id": 82396,
+     "nome": "Simone Micheletti",
+     "eventi": {}
+    },
+    {
+     "id": 82397,
+     "nome": "Daniel Rivellini",
+     "eventi": {}
+    },
+    {
+     "id": 82091,
+     "nome": "Simone Sanga",
+     "eventi": {}
+    },
+    {
+     "id": 84695,
+     "nome": "Marco Signorelli",
+     "eventi": {}
+    },
+    {
+     "id": 82024,
+     "nome": "Andrea Suardi",
+     "eventi": {
+      "Ammonizioni": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": 28135,
+   "url": "https://www.bergamotornei.com/it/match/28135/fc-san-miguel-2025-mandria-fc/",
+   "giornata": 5,
+   "data": "2026-10-19",
+   "ora": "20:30",
+   "dataBreve": "lun 19 ottobre",
+   "campo": "San Paolo D'Argon",
+   "casa": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "ospite": {
+    "nome": "Mandria FC",
+    "badge": "img/squadre/1479oAONZ3bezqOnI9u.png"
+   },
+   "inCasa": true,
+   "stato": "giocata",
+   "punteggio": "6 - 3",
+   "golNoi": 6,
+   "golLoro": 3,
+   "esito": "V",
+   "marcatoriNoi": [
+    {
+     "nome": "Francesco Bianchi",
+     "gol": 4
+    },
+    {
+     "nome": "Nicola Coglio",
+     "gol": 1
+    },
+    {
+     "nome": "Luca Colombini",
+     "gol": 1
+    }
+   ],
+   "marcatoriLoro": [
+    {
+     "nome": "Alberto Colombo",
+     "gol": 1
+    },
+    {
+     "nome": "Gianluca Piazzalunga",
+     "gol": 1
+    }
+   ],
+   "formazione": [
+    {
+     "id": 82010,
+     "nome": "Francesco Bianchi",
+     "eventi": {
+      "Goal": 4
+     }
+    },
+    {
+     "id": 82012,
+     "nome": "Marco Bognini",
+     "eventi": {}
+    },
+    {
+     "id": 82013,
+     "nome": "Davide Coglio",
+     "eventi": {}
+    },
+    {
+     "id": 82014,
+     "nome": "Nicola Coglio",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82017,
+     "nome": "Luca Colombini",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82672,
+     "nome": "Simone Ferazzini",
+     "eventi": {}
+    },
+    {
+     "id": 82021,
+     "nome": "Riccardo Giavarini",
+     "eventi": {}
+    },
+    {
+     "id": 82022,
+     "nome": "Nicolò Goisis",
+     "eventi": {}
+    },
+    {
+     "id": 82396,
+     "nome": "Simone Micheletti",
+     "eventi": {}
+    },
+    {
+     "id": 82023,
+     "nome": "Fabio Oberti",
+     "eventi": {}
+    },
+    {
+     "id": 82397,
+     "nome": "Daniel Rivellini",
+     "eventi": {}
+    },
+    {
+     "id": 84695,
+     "nome": "Marco Signorelli",
+     "eventi": {}
+    },
+    {
+     "id": 82024,
+     "nome": "Andrea Suardi",
+     "eventi": {}
+    }
+   ]
+  },
+  {
+   "id": 28151,
+   "url": "https://www.bergamotornei.com/it/match/28151/fc-sabbio-2020-fc-san-miguel-2025/",
+   "giornata": 6,
+   "data": "2026-10-29",
+   "ora": "20:00",
+   "dataBreve": "gio 29 ottobre",
+   "campo": "Comun Nuovo Centro Sportivo",
+   "casa": {
+    "nome": "Fc Sabbio 2020",
+    "badge": "img/squadre/940Z8r91pQM0mcPaON.png"
+   },
+   "ospite": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "inCasa": false,
+   "stato": "giocata",
+   "punteggio": "1 - 4",
+   "golNoi": 4,
+   "golLoro": 1,
+   "esito": "V",
+   "marcatoriNoi": [
+    {
+     "nome": "Simone Micheletti",
+     "gol": 2
+    },
+    {
+     "nome": "Davide Coglio",
+     "gol": 1
+    },
+    {
+     "nome": "Luca Colombini",
+     "gol": 1
+    }
+   ],
+   "marcatoriLoro": [
+    {
+     "nome": "Andrea Maglio",
+     "gol": 1
+    }
+   ],
+   "formazione": [
+    {
+     "id": 82010,
+     "nome": "Francesco Bianchi",
+     "eventi": {}
+    },
+    {
+     "id": 82013,
+     "nome": "Davide Coglio",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82014,
+     "nome": "Nicola Coglio",
+     "eventi": {}
+    },
+    {
+     "id": 82017,
+     "nome": "Luca Colombini",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82672,
+     "nome": "Simone Ferazzini",
+     "eventi": {}
+    },
+    {
+     "id": 82021,
+     "nome": "Riccardo Giavarini",
+     "eventi": {}
+    },
+    {
+     "id": 82022,
+     "nome": "Nicolò Goisis",
+     "eventi": {}
+    },
+    {
+     "id": 83342,
+     "nome": "Alberto Marauta",
+     "eventi": {}
+    },
+    {
+     "id": 82396,
+     "nome": "Simone Micheletti",
+     "eventi": {
+      "Goal": 2
+     }
+    },
+    {
+     "id": 84627,
+     "nome": "Josip Ram",
+     "eventi": {}
+    },
+    {
+     "id": 82397,
+     "nome": "Daniel Rivellini",
+     "eventi": {}
+    },
+    {
+     "id": 84695,
+     "nome": "Marco Signorelli",
+     "eventi": {}
+    },
+    {
+     "id": 82024,
+     "nome": "Andrea Suardi",
+     "eventi": {}
+    }
+   ]
+  },
+  {
+   "id": 28157,
+   "url": "https://www.bergamotornei.com/it/match/28157/fc-san-miguel-2025-pegasus-cus-bg/",
+   "giornata": 7,
+   "data": "2026-11-02",
+   "ora": "20:30",
+   "dataBreve": "lun 02 novembre",
+   "campo": "San Paolo D'Argon",
+   "casa": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "ospite": {
+    "nome": "Pegasus - Cus Bg",
+    "badge": "img/squadre/1470um7eF3m7ra9th9Q.png"
+   },
+   "inCasa": true,
+   "stato": "giocata",
+   "punteggio": "16 - 0",
+   "golNoi": 16,
+   "golLoro": 0,
+   "esito": "V",
+   "marcatoriNoi": [
+    {
+     "nome": "Davide Coglio",
+     "gol": 4
+    },
+    {
+     "nome": "Luca Colombini",
+     "gol": 3
+    },
+    {
+     "nome": "Simone Micheletti",
+     "gol": 2
+    },
+    {
+     "nome": "Daniel Rivellini",
+     "gol": 2
+    },
+    {
+     "nome": "Nicola Coglio",
+     "gol": 1
+    },
+    {
+     "nome": "Simone Ferazzini",
+     "gol": 1
+    },
+    {
+     "nome": "Josip Ram",
+     "gol": 1
+    },
+    {
+     "nome": "Simone Sanga",
+     "gol": 1
+    },
+    {
+     "nome": "Marco Signorelli",
+     "gol": 1
+    }
+   ],
+   "marcatoriLoro": [],
+   "formazione": [
+    {
+     "id": 82012,
+     "nome": "Marco Bognini",
+     "eventi": {}
+    },
+    {
+     "id": 82013,
+     "nome": "Davide Coglio",
+     "eventi": {
+      "Goal": 4
+     }
+    },
+    {
+     "id": 82014,
+     "nome": "Nicola Coglio",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82017,
+     "nome": "Luca Colombini",
+     "eventi": {
+      "Goal": 3
+     }
+    },
+    {
+     "id": 82672,
+     "nome": "Simone Ferazzini",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82021,
+     "nome": "Riccardo Giavarini",
+     "eventi": {}
+    },
+    {
+     "id": 82396,
+     "nome": "Simone Micheletti",
+     "eventi": {
+      "Goal": 2
+     }
+    },
+    {
+     "id": 82023,
+     "nome": "Fabio Oberti",
+     "eventi": {}
+    },
+    {
+     "id": 84627,
+     "nome": "Josip Ram",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82397,
+     "nome": "Daniel Rivellini",
+     "eventi": {
+      "Goal": 2
+     }
+    },
+    {
+     "id": 82091,
+     "nome": "Simone Sanga",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 84695,
+     "nome": "Marco Signorelli",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82024,
+     "nome": "Andrea Suardi",
+     "eventi": {}
+    }
+   ]
+  },
+  {
+   "id": 28177,
+   "url": "https://www.bergamotornei.com/it/match/28177/cpb-comonte-fc-san-miguel-2025/",
+   "giornata": 8,
+   "data": "2026-11-13",
+   "ora": "20:30",
+   "dataBreve": "ven 13 novembre",
+   "campo": "Comonte Centro Sportivo",
+   "casa": {
+    "nome": "CPB Comonte",
+    "badge": "img/squadre/1467qhf226FQCod5Nmq.png"
+   },
+   "ospite": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "inCasa": false,
+   "stato": "giocata",
+   "punteggio": "3 - 4",
+   "golNoi": 4,
+   "golLoro": 3,
+   "esito": "V",
+   "marcatoriNoi": [
+    {
+     "nome": "Francesco Bianchi",
+     "gol": 1
+    },
+    {
+     "nome": "Davide Coglio",
+     "gol": 1
+    },
+    {
+     "nome": "Nicola Coglio",
+     "gol": 1
+    },
+    {
+     "nome": "Luca Colombini",
+     "gol": 1
+    }
+   ],
+   "marcatoriLoro": [
+    {
+     "nome": "Nardi Cani",
+     "gol": 1
+    },
+    {
+     "nome": "Cristian Cavagnis",
+     "gol": 1
+    },
+    {
+     "nome": "Matteo Milesi",
+     "gol": 1
+    }
+   ],
+   "formazione": [
+    {
+     "id": 82010,
+     "nome": "Francesco Bianchi",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82013,
+     "nome": "Davide Coglio",
+     "eventi": {
+      "Goal": 1,
+      "Ammonizioni": 1
+     }
+    },
+    {
+     "id": 82014,
+     "nome": "Nicola Coglio",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82017,
+     "nome": "Luca Colombini",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82672,
+     "nome": "Simone Ferazzini",
+     "eventi": {}
+    },
+    {
+     "id": 82021,
+     "nome": "Riccardo Giavarini",
+     "eventi": {}
+    },
+    {
+     "id": 82022,
+     "nome": "Nicolò Goisis",
+     "eventi": {
+      "Ammonizioni": 1
+     }
+    },
+    {
+     "id": 82396,
+     "nome": "Simone Micheletti",
+     "eventi": {}
+    },
+    {
+     "id": 84627,
+     "nome": "Josip Ram",
+     "eventi": {}
+    },
+    {
+     "id": 82091,
+     "nome": "Simone Sanga",
+     "eventi": {
+      "Ammonizioni": 1
+     }
+    },
+    {
+     "id": 82024,
+     "nome": "Andrea Suardi",
+     "eventi": {}
+    }
+   ]
+  },
+  {
+   "id": -9,
+   "giornata": 9,
+   "stato": "riposo"
+  },
+  {
+   "id": 28201,
+   "url": "https://www.bergamotornei.com/it/match/28201/fc-san-miguel-2025-g-s-medolago/",
+   "giornata": 10,
+   "data": "2026-11-23",
+   "ora": "20:30",
+   "dataBreve": "lun 23 novembre",
+   "campo": "San Paolo D'Argon",
+   "casa": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "ospite": {
+    "nome": "G.S. Medolago",
+    "badge": "img/squadre/1473m4lcB0SLudaVIp9.png"
+   },
+   "inCasa": true,
+   "stato": "giocata",
+   "punteggio": "7 - 1",
+   "golNoi": 7,
+   "golLoro": 1,
+   "esito": "V",
+   "marcatoriNoi": [
+    {
+     "nome": "Francesco Bianchi",
+     "gol": 4
+    },
+    {
+     "nome": "Davide Coglio",
+     "gol": 1
+    },
+    {
+     "nome": "Nicola Coglio",
+     "gol": 1
+    },
+    {
+     "nome": "Simone Micheletti",
+     "gol": 1
+    }
+   ],
+   "marcatoriLoro": [
+    {
+     "nome": "Kristjan Nikolli",
+     "gol": 1
+    }
+   ],
+   "formazione": [
+    {
+     "id": 82010,
+     "nome": "Francesco Bianchi",
+     "eventi": {
+      "Goal": 4
+     }
+    },
+    {
+     "id": 82012,
+     "nome": "Marco Bognini",
+     "eventi": {}
+    },
+    {
+     "id": 82013,
+     "nome": "Davide Coglio",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82014,
+     "nome": "Nicola Coglio",
+     "eventi": {
+      "Goal": 1,
+      "Ammonizioni": 1
+     }
+    },
+    {
+     "id": 82017,
+     "nome": "Luca Colombini",
+     "eventi": {}
+    },
+    {
+     "id": 82672,
+     "nome": "Simone Ferazzini",
+     "eventi": {}
+    },
+    {
+     "id": 82021,
+     "nome": "Riccardo Giavarini",
+     "eventi": {}
+    },
+    {
+     "id": 82022,
+     "nome": "Nicolò Goisis",
+     "eventi": {}
+    },
+    {
+     "id": 85001,
+     "nome": "Ruben Meli",
+     "eventi": {}
+    },
+    {
+     "id": 82396,
+     "nome": "Simone Micheletti",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82397,
+     "nome": "Daniel Rivellini",
+     "eventi": {}
+    },
+    {
+     "id": 82091,
+     "nome": "Simone Sanga",
+     "eventi": {}
+    },
+    {
+     "id": 84695,
+     "nome": "Marco Signorelli",
+     "eventi": {}
+    }
+   ]
+  },
+  {
+   "id": 28205,
+   "url": "https://www.bergamotornei.com/it/match/28205/gruppo-mascio-gf-fc-san-miguel-2025/",
+   "giornata": 11,
+   "data": "2026-12-03",
+   "ora": "21:00",
+   "dataBreve": "gio 03 dicembre",
+   "campo": "Comun Nuovo Centro Sportivo",
+   "casa": {
+    "nome": "Gruppo Mascio - GF",
+    "badge": "img/squadre/162069ENAIFQR6ZZdr7.png"
+   },
+   "ospite": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "inCasa": false,
+   "stato": "giocata",
+   "punteggio": "3 - 5",
+   "golNoi": 5,
+   "golLoro": 3,
+   "esito": "V",
+   "marcatoriNoi": [
+    {
+     "nome": "Kevin Bonomelli",
+     "gol": 1
+    },
+    {
+     "nome": "Davide Coglio",
+     "gol": 1
+    },
+    {
+     "nome": "Luca Colombini",
+     "gol": 1
+    },
+    {
+     "nome": "Daniel Rivellini",
+     "gol": 1
+    },
+    {
+     "nome": "Marco Signorelli",
+     "gol": 1
+    }
+   ],
+   "marcatoriLoro": [
+    {
+     "nome": "Roberto Centorrino",
+     "gol": 2
+    },
+    {
+     "nome": "Federico Marcoaurelio",
+     "gol": 1
+    }
+   ],
+   "formazione": [
+    {
+     "id": 85039,
+     "nome": "Kevin Bonomelli",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82013,
+     "nome": "Davide Coglio",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82014,
+     "nome": "Nicola Coglio",
+     "eventi": {}
+    },
+    {
+     "id": 82017,
+     "nome": "Luca Colombini",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82672,
+     "nome": "Simone Ferazzini",
+     "eventi": {}
+    },
+    {
+     "id": 85001,
+     "nome": "Ruben Meli",
+     "eventi": {}
+    },
+    {
+     "id": 82396,
+     "nome": "Simone Micheletti",
+     "eventi": {}
+    },
+    {
+     "id": 84627,
+     "nome": "Josip Ram",
+     "eventi": {}
+    },
+    {
+     "id": 82397,
+     "nome": "Daniel Rivellini",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82091,
+     "nome": "Simone Sanga",
+     "eventi": {}
+    },
+    {
+     "id": 84695,
+     "nome": "Marco Signorelli",
+     "eventi": {
+      "Goal": 1
+     }
+    },
+    {
+     "id": 82024,
+     "nome": "Andrea Suardi",
+     "eventi": {}
+    }
+   ]
+  },
+  {
+   "id": 28092,
+   "url": "https://www.bergamotornei.com/it/match/28092/real-pablitos-fc-san-miguel-2025/",
+   "giornata": 12,
+   "data": "2027-02-03",
+   "ora": "21:30",
+   "dataBreve": "mer 03 febbraio",
+   "campo": "Curno Marigolda Centro sportivo",
+   "casa": {
+    "nome": "Real Pablitos",
+    "badge": "img/squadre/1489ziQB4ZqmfMoFE7F.png"
+   },
+   "ospite": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "inCasa": false,
+   "stato": "da giocare",
+   "punteggio": ""
+  },
+  {
+   "id": 28100,
+   "url": "https://www.bergamotornei.com/it/match/28100/fc-san-miguel-2025-jolly-roger/",
+   "giornata": 13,
+   "data": "2027-02-08",
+   "ora": "20:30",
+   "dataBreve": "lun 08 febbraio",
+   "campo": "San Paolo D'Argon",
+   "casa": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "ospite": {
+    "nome": "Jolly Roger",
+    "badge": "img/squadre/1478rsF9altcF2I95aC.png"
+   },
+   "inCasa": true,
+   "stato": "da giocare",
+   "punteggio": ""
+  },
+  {
+   "id": 28114,
+   "url": "https://www.bergamotornei.com/it/match/28114/real-briolo-fc-san-miguel-2025/",
+   "giornata": 14,
+   "data": "2027-02-18",
+   "ora": "21:00",
+   "dataBreve": "gio 18 febbraio",
+   "campo": "Brembate Sopra Centro sportivo",
+   "casa": {
+    "nome": "Real Briolo",
+    "badge": "img/squadre/14810mgtSB5n70P53C0.png"
+   },
+   "ospite": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "inCasa": false,
+   "stato": "da giocare",
+   "punteggio": ""
+  },
+  {
+   "id": 28126,
+   "url": "https://www.bergamotornei.com/it/match/28126/al-hilallio-fc-san-miguel-2025/",
+   "giornata": 15,
+   "data": "2027-02-22",
+   "ora": "20:00",
+   "dataBreve": "lun 22 febbraio",
+   "campo": "Curno Marigolda Centro sportivo",
+   "casa": {
+    "nome": "Al-Hilallio",
+    "badge": "img/squadre/1465SnUco0VZtdO5b7I.png"
+   },
+   "ospite": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "inCasa": false,
+   "stato": "da giocare",
+   "punteggio": ""
+  },
+  {
+   "id": 28136,
+   "url": "https://www.bergamotornei.com/it/match/28136/mandria-fc-fc-san-miguel-2025/",
+   "giornata": 16,
+   "data": "2027-03-01",
+   "ora": "20:00",
+   "dataBreve": "lun 01 marzo",
+   "campo": "Mozzo Centro sportivo La Rabona",
+   "casa": {
+    "nome": "Mandria FC",
+    "badge": "img/squadre/1479oAONZ3bezqOnI9u.png"
+   },
+   "ospite": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "inCasa": false,
+   "stato": "da giocare",
+   "punteggio": ""
+  },
+  {
+   "id": 28152,
+   "url": "https://www.bergamotornei.com/it/match/28152/fc-san-miguel-2025-fc-sabbio-2020/",
+   "giornata": 17,
+   "data": "2027-03-08",
+   "ora": "20:30",
+   "dataBreve": "lun 08 marzo",
+   "campo": "San Paolo D'Argon",
+   "casa": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "ospite": {
+    "nome": "Fc Sabbio 2020",
+    "badge": "img/squadre/940Z8r91pQM0mcPaON.png"
+   },
+   "inCasa": true,
+   "stato": "da giocare",
+   "punteggio": ""
+  },
+  {
+   "id": 28158,
+   "url": "https://www.bergamotornei.com/it/match/28158/pegasus-cus-bg-fc-san-miguel-2025/",
+   "giornata": 18,
+   "data": "2027-03-18",
+   "ora": "21:00",
+   "dataBreve": "gio 18 marzo",
+   "campo": "Dalmine Sforzatica",
+   "casa": {
+    "nome": "Pegasus - Cus Bg",
+    "badge": "img/squadre/1470um7eF3m7ra9th9Q.png"
+   },
+   "ospite": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "inCasa": false,
+   "stato": "da giocare",
+   "punteggio": ""
+  },
+  {
+   "id": 28178,
+   "url": "https://www.bergamotornei.com/it/match/28178/fc-san-miguel-2025-cpb-comonte/",
+   "giornata": 19,
+   "data": "2027-03-22",
+   "ora": "20:30",
+   "dataBreve": "lun 22 marzo",
+   "campo": "San Paolo D'Argon",
+   "casa": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "ospite": {
+    "nome": "CPB Comonte",
+    "badge": "img/squadre/1467qhf226FQCod5Nmq.png"
+   },
+   "inCasa": true,
+   "stato": "da giocare",
+   "punteggio": ""
+  },
+  {
+   "id": -20,
+   "giornata": 20,
+   "stato": "riposo"
+  },
+  {
+   "id": 28202,
+   "url": "https://www.bergamotornei.com/it/match/28202/g-s-medolago-fc-san-miguel-2025/",
+   "giornata": 21,
+   "data": "2027-04-07",
+   "ora": "21:00",
+   "dataBreve": "mer 07 aprile",
+   "campo": "Medolago Palazzetto",
+   "casa": {
+    "nome": "G.S. Medolago",
+    "badge": "img/squadre/1473m4lcB0SLudaVIp9.png"
+   },
+   "ospite": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "inCasa": false,
+   "stato": "da giocare",
+   "punteggio": ""
+  },
+  {
+   "id": 28206,
+   "url": "https://www.bergamotornei.com/it/match/28206/fc-san-miguel-2025-gruppo-mascio-gf/",
+   "giornata": 22,
+   "data": "2027-04-12",
+   "ora": "20:30",
+   "dataBreve": "lun 12 aprile",
+   "campo": "San Paolo D'Argon",
+   "casa": {
+    "nome": "FC San Miguel 2025",
+    "badge": "img/squadre/1482L7Bbas16URRGQne.png"
+   },
+   "ospite": {
+    "nome": "Gruppo Mascio - GF",
+    "badge": "img/squadre/162069ENAIFQR6ZZdr7.png"
+   },
+   "inCasa": true,
+   "stato": "da giocare",
+   "punteggio": ""
+  }
+ ]
+}

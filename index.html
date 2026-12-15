@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FC San Miguel</title>
+<meta name="claude:search" content="App installabile (PWA) di una squadra di calcio a 7 per giocatori e tifosi, con risultati, foto di fine partita, calendario, classifica del girone, marcatori, rosa con presenze e gol, avvisi, social e uno shop di abbigliamento con foto dei prodotti e richiesta d'ordine via WhatsApp. Grafica verde, rossa, nera e oro con lo stemma della squadra e barra di navigazione in basso come un'app sportiva.">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="San Miguel">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--k:#0b0b0b;--o:#bc8a32;--v:#00421e;--r:#ae0000;
+--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#111,#f1efe9);--mute:light-dark(#5d5a55,#a7a29a);
+--card:light-dark(#f3f1ec,#17171a);--line:light-dark(#e1ddd4,#2a2a2e);--ot:light-dark(#7a5517,#dcac4f);
+--tab:light-dark(#ffffffee,#0b0b0bee);--win:light-dark(#0b6b34,#3fbf74);--loss:light-dark(#ae0000,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7vw,60px)}h2{font-size:clamp(28px,4.4vw,40px)}h3{font-size:21px;font-weight:700}
+a{color:inherit}img{max-width:100%}
+.band{padding-block:clamp(22px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}.small{font-size:14px}
+.cond{font-family:"Barlow Condensed",sans-serif}
+button,.btn{font:600 16px Barlow,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-o{background:var(--o);color:var(--k)}
+.btn-w{background:#fff;color:var(--k)}
+.btn-l{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+input,select,textarea{font:16px Barlow,sans-serif;width:100%;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.logo{background:#fff;border-radius:22%;display:grid;place-items:center;flex:none;overflow:hidden}
+.logo img{width:88%;height:88%;object-fit:contain}
+.flag{display:flex;height:6px}.flag i{flex:1}.flag i:nth-child(1){background:var(--v)}.flag i:nth-child(2){background:#fff}.flag i:nth-child(3){background:var(--r)}
+.badge{width:40px;height:40px;object-fit:contain;flex:none}
+
+/* barra in alto */
+.top{position:sticky;top:0;z-index:20;background:var(--k);color:#fff;display:flex;align-items:center;gap:10px;padding:8px max(5vw,16px);padding-top:max(8px,env(safe-area-inset-top,0px))}
+.top .logo{width:40px;height:40px}
+.top b{font-family:"Barlow Condensed",sans-serif;font-size:23px;flex:1;letter-spacing:.2px}
+.top button{min-height:38px;padding:6px 14px;font-size:15px}
+
+/* hero */
+.hero{background:linear-gradient(100deg,color-mix(in srgb,var(--v) 75%,#000) 0 50%,color-mix(in srgb,var(--r) 60%,#000) 50% 100%);color:#fff;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+.hero .id{display:flex;gap:16px;align-items:center}
+.hero .id .logo{width:clamp(78px,14vw,112px);height:clamp(78px,14vw,112px)}
+.hero .tag{color:#d9b46a;font-weight:600;font-size:15px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+.kpi{border-top:3px solid var(--o);padding-top:6px}
+.kpi b{display:block;font:800 clamp(26px,5.4vw,42px)/1 "Barlow Condensed",sans-serif;color:#e7bd62;white-space:nowrap}
+.kpi span{font-size:13px;color:#cfc9bd}
+.form{display:flex;gap:6px;margin-top:16px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:8px;font:700 15px "Barlow Condensed",sans-serif;padding:0 6px;color:#fff}
+.chip.V{background:#0b7a3b}.chip.N{background:#6b6862}.chip.P{background:var(--r)}
+
+/* prossima partita sul campo */
+.next{position:relative;border-radius:18px;overflow:hidden;color:#fff;background:var(--v);box-shadow:0 18px 40px #0007}
+.next svg.pitch{position:absolute;inset:0;width:100%;height:100%}
+.next .in{position:relative;padding:clamp(16px,3vw,26px)}
+.next .lbl{display:inline-block;background:var(--o);color:var(--k);font-weight:700;border-radius:999px;padding:3px 12px;font-size:14px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:18px 0 14px;text-align:center}
+.vs .t{display:grid;justify-items:center;gap:8px;font:700 clamp(17px,2.6vw,22px)/1.1 "Barlow Condensed",sans-serif}
+.vs .t .bw{width:clamp(62px,11vw,86px);height:clamp(62px,11vw,86px);background:#fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 14px #0006}
+.vs .t img{width:78%;height:78%;object-fit:contain}
+.vs .mid{font:800 clamp(26px,5vw,38px)/1 "Barlow Condensed",sans-serif;color:#e7bd62}
+.when{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-weight:600;text-align:center}
+.when span{display:inline-flex;gap:6px;align-items:center}
+.when svg{width:18px;height:18px}
+.count{text-align:center;margin-top:10px;font-size:15px;opacity:.9}
+
+/* partite */
+.seg{display:inline-flex;background:var(--card);border-radius:12px;padding:4px;gap:4px;margin-bottom:18px}
+.seg button{background:transparent;color:var(--ink);min-height:40px}
+.seg button[aria-pressed=true]{background:var(--k);color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:var(--o);color:var(--k)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:var(--o);color:var(--k)}}
+.match{background:var(--card);border-radius:14px;overflow:hidden}
+.match summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;gap:8px}
+.match summary::-webkit-details-marker{display:none}
+.mh{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);font-weight:600}
+.ml{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.ml .tm{display:flex;align-items:center;gap:8px;font-weight:700;line-height:1.15}
+.ml .tm.b{flex-direction:row-reverse;text-align:right}
+.ml .tm.us{color:var(--ot)}
+.sc{font:800 28px/1 "Barlow Condensed",sans-serif;white-space:nowrap;text-align:center}
+.sc small{display:block;font:600 13px Barlow,sans-serif;color:var(--mute);margin-top:2px}
+.det{padding:0 16px 16px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.det h4{margin:0 0 6px;font-size:14px;color:var(--mute)}
+.det ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.det li{display:flex;gap:8px;align-items:center}
+.ball{display:inline-flex;gap:3px;vertical-align:-4px}.ball svg{width:20px;height:20px;display:block}
+.yc{display:inline-block;width:9px;height:13px;border-radius:2px;background:#f2c200;vertical-align:-1px}
+.rc{display:inline-block;width:9px;height:13px;border-radius:2px;background:#d11;vertical-align:-1px}
+.more{font-size:14px;font-weight:600;color:var(--ot)}
+.rest{padding:12px 16px;border:2px dashed var(--line);border-radius:14px;color:var(--mute);font-weight:600}
+
+/* classifica */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-size:13px;color:var(--mute);font-weight:600;text-align:center;padding:8px 6px;border-bottom:2px solid var(--line)}
+td{text-align:center;padding:9px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+td.n,th.n{text-align:left}
+td.n div{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
+td.n img{width:26px;height:26px;object-fit:contain;background:#fff;border-radius:6px}
+td.pt{font-weight:800;font-family:"Barlow Condensed",sans-serif;font-size:19px}
+tr.us td{background:color-mix(in srgb,var(--o) 22%,transparent)}
+tr.us td.n div{color:var(--ot)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:end}
+.bar .tr{grid-column:1/-1;order:3;background:var(--card);border-radius:6px;height:14px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--o);border-radius:6px}
+.bar b{font:800 24px/1 "Barlow Condensed",sans-serif;text-align:right}
+.bar .nm{font-weight:600;line-height:1.15}
+.bar .nm small{display:block;color:var(--mute);font-weight:500}
+
+/* rosa */
+.ruolo{margin:26px 0 10px;font-size:24px}
+.pl{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:14px;padding:12px 14px}
+.pl .num{font:800 34px/1 "Barlow Condensed",sans-serif;width:54px;height:54px;border-radius:12px;background:var(--k);color:#e7bd62;display:grid;place-items:center;flex:none}
+:root[data-theme=dark] .pl .num{background:#26262a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pl .num{background:#26262a}}
+.pl b{display:block;font-size:18px;line-height:1.2}
+.pl .st{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:2px}
+.pl .st strong{color:var(--ink)}
+
+/* avvisi e social */
+.news time{font-size:14px;color:var(--mute);font-weight:600}
+.news h3{margin:4px 0 6px}.news p{margin:0}
+.soc{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:14px;padding:14px;text-decoration:none}
+.soc .ic{width:48px;height:48px;border-radius:12px;background:var(--k);color:#e7bd62;display:grid;place-items:center;flex:none}
+.soc .ic svg{width:26px;height:26px}
+.soc b{display:block}
+
+/* shop */
+.prod{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.prod .img{background:linear-gradient(160deg,light-dark(#ebe7de,#202024),light-dark(#d9d3c6,#131316));aspect-ratio:4/3;display:grid;place-items:center}
+.prod .img svg{width:62%;height:auto}
+.prod .body{padding:14px;display:grid;gap:10px;flex:1;align-content:start}
+.prod .price{font:800 28px "Barlow Condensed",sans-serif;color:var(--ot)}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:8px}
+.cart{border-top:3px solid var(--o);margin-top:36px;padding-top:24px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line button{min-height:40px;padding:6px 12px;background:var(--card);color:var(--ink)}
+.tot{font:800 30px "Barlow Condensed",sans-serif}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:20px}
+.order .full{grid-column:1/-1}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}
+.check input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px}
+.done{background:var(--k);color:#fff;border-radius:14px;padding:20px;border-top:4px solid var(--o)}
+.done pre{white-space:pre-wrap;background:#ffffff14;border-radius:10px;padding:14px;font:15px/1.5 Barlow,sans-serif;margin:14px 0}
+.empty{padding:20px;border:2px dashed var(--line);border-radius:14px;text-align:center;color:var(--mute)}
+
+.ios{display:none;background:var(--o);color:var(--k)}.ios.show{display:block}
+
+/* foto */
+.ft{width:100%;max-width:440px;border-radius:12px;display:block;grid-column:1/-1}
+.prod .img.ph{background:#fff}.prod .img.ph.scuro{background:#1a1a1a}
+.prod .img img{width:100%;height:100%;object-fit:contain;display:block}
+.prod .ds{margin:4px 0 0;color:var(--mute);font-size:15px;line-height:1.4}
+.cap{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--o);color:var(--k);font:800 13px/1 "Barlow Condensed",sans-serif;margin-left:6px;vertical-align:2px}
+.uni{min-height:44px;display:flex;align-items:center;color:var(--mute)}
+
+/* mappe */
+.mapbtn{display:flex;justify-content:center;margin-top:14px}
+.mapbtn .btn{background:#fff;color:var(--k);font-weight:700}
+.maplink{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ot);text-decoration:none;min-height:44px}
+.maplink svg{width:18px;height:18px;flex:none}
+.wh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px}
+
+/* pulsante marcatori e formazione */
+.tog{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:4px;border-radius:10px;border:2px solid var(--o);background:color-mix(in srgb,var(--o) 14%,transparent);color:var(--ot);font-weight:700;font-size:15px}
+.match summary:hover .tog{background:color-mix(in srgb,var(--o) 26%,transparent)}
+.tog svg{width:18px;height:18px;transition:transform .2s}
+details[open] .tog svg{transform:rotate(180deg)}
+.tog .c,details[open] .tog .o{display:none}details[open] .tog .c{display:inline}
+
+/* comunicazioni */
+.news{border-left:4px solid var(--o)}
+.news.imp{border-left-color:var(--r);background:color-mix(in srgb,var(--r) 9%,var(--card))}
+.news .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tipo{display:inline-block;background:var(--k);color:#e7bd62;font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase;border-radius:6px;padding:2px 8px}
+.news.imp .tipo{background:var(--r);color:#fff}
+.news .lk{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-weight:700;color:var(--ot)}
+.bell{position:relative;width:44px;height:44px;display:grid;place-items:center;color:#fff;border-radius:10px;flex:none}
+.bell svg{width:24px;height:24px}
+.bell i{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px var(--k)}
+
+/* dai social */
+.posts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,24%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;overscroll-behavior-x:contain}
+.post{scroll-snap-align:start;background:var(--card);border-radius:14px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.post img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#000}
+.post div{padding:10px 12px 12px;display:grid;gap:2px}
+.post time{font-size:13px;color:var(--mute);font-weight:600}
+.post b{font-weight:600;line-height:1.3}
+
+/* sponsor */
+.spons{background:#000;color:#fff;padding-block:0}
+.spons .wrap{border-top:1px solid #2e2e2e;border-bottom:1px solid #2e2e2e;padding-block:clamp(30px,5vw,56px)}
+.spons .lb{font:600 13px Barlow,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#a7a29a;text-align:center;margin:0 0 clamp(20px,3vw,32px)}
+.sp{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(18px,3vw,28px) 0;--base:clamp(58px,6vw,74px)}
+.sp a,.sp span{flex:1 1 0;min-width:0;display:grid;place-items:center;min-height:calc(var(--base) + 8px);padding:0 clamp(8px,2vw,22px);text-decoration:none;color:#fff;font:700 24px "Barlow Condensed",sans-serif;opacity:.9;transition:opacity .2s}
+.sp a:hover{opacity:1}
+.sp a:hover img{transform:scale(1.04)}
+.sp img{height:var(--base);width:auto;max-width:100%;object-fit:contain;display:block;transition:transform .2s}
+@media(max-width:640px){.sp a,.sp span{flex:0 0 50%}}
+
+/* foto rosa */
+.pl.ph{justify-content:flex-start;gap:16px;padding:10px 14px 10px 10px;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit;border:0}
+.av{position:relative;flex:none;width:64px;height:64px}
+.av img{width:64px;height:64px;border-radius:12px;object-fit:cover;display:block}
+.av span{position:absolute;right:-6px;bottom:-6px;min-width:28px;height:28px;padding:0 5px;border-radius:8px;background:var(--k);color:#e7bd62;font:800 17px/28px "Barlow Condensed",sans-serif;text-align:center;box-shadow:0 0 0 2px var(--card)}
+dialog.foto{border:0;padding:0;border-radius:16px;background:#000;max-width:min(92vw,460px);width:100%}
+dialog.foto::backdrop{background:#000c}
+dialog.foto img{display:block;width:100%;height:auto}
+dialog.foto button{position:absolute;top:8px;right:8px;background:#000a;color:#fff;width:44px;height:44px;padding:0;border-radius:50%;font-size:24px}
+
+/* navigazione in basso */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--tab);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs a{display:grid;justify-items:center;gap:2px;padding:8px 2px 10px;text-decoration:none;font-size:13px;font-weight:600;color:var(--mute);min-height:56px}
+.tabs svg{width:24px;height:24px}
+.tabs a[aria-current=page]{color:var(--ot)}
+
+[data-view]{display:none}[data-view].on{display:block}
+footer{background:#000;color:#cfc9bd;font-size:15px;padding:clamp(32px,5vw,56px) max(5vw,16px) 28px}
+footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}
+.fbrand{display:flex;align-items:center;gap:14px}
+.fbrand .logo{width:58px;height:58px}
+.fbrand b{display:block;font:800 26px/1 "Barlow Condensed",sans-serif;color:#fff}
+.fbrand span{font-size:14px;color:#a7a29a}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:26px 24px;margin-top:30px}
+.fcols h4{margin:0 0 10px;font:600 13px Barlow,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#a7a29a}
+.fcols ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.fcols li a{display:inline-flex;align-items:center;gap:8px;min-height:36px}
+.fcols svg{width:18px;height:18px}
+.fbot{border-top:1px solid #2e2e2e;margin-top:30px;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:13px;color:#8d877d}
+.fbot .tm{display:inline-flex;align-items:center;gap:8px;color:#cfc9bd}
+.fbot .tm img{width:22px;height:22px;object-fit:contain;background:#fff;border-radius:5px;padding:1px}
+.agg{margin-top:10px}
+@media(prefers-reduced-motion:no-preference){[data-view].on{animation:in .2s ease}@keyframes in{from{opacity:.4}}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="logo"><img src="img/logo.png" alt=""></span>
+  <b id="nomeTop">FC San Miguel</b>
+  <button class="btn-o" id="installBtn" hidden>Installa</button>
+  <a class="bell" href="#comunicazioni" aria-label="Comunicazioni ufficiali" id="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg><i id="bellDot" hidden></i></a>
+</header>
+<div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="ios band" id="iosHint">
+  <div class="wrap"><b>Installa l'app su iPhone:</b> in Safari tocca Condividi, poi "Aggiungi alla schermata Home". <button class="btn-l" id="iosClose" style="margin-left:8px;min-height:36px;padding:4px 12px">Ok</button></div>
+</div>
+
+<main>
+<!-- HOME -->
+<section data-view="home">
+  <div class="hero band">
+    <div class="wrap">
+      <div>
+        <div class="id">
+          <span class="logo"><img src="img/logo.png" alt="Stemma FC San Miguel"></span>
+          <div><h1 id="nomeHero">FC San Miguel</h1><div class="tag" id="torneoTxt">Serie C girone B · Campionato nazionale ASI calcio a 7</div></div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+        <div class="form" id="formHome"></div>
+      </div>
+      <div class="next" id="nextBox">
+        <svg class="pitch" viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g id="stripes"></g>
+          <g fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="3">
+            <rect x="16" y="16" width="568" height="308"/><line x1="300" y1="16" x2="300" y2="324"/><circle cx="300" cy="170" r="52"/>
+            <path d="M16 96 H84 V244 H16"/><path d="M584 96 H516 V244 H584"/>
+          </g>
+          <rect width="600" height="340" fill="url(#shade)"/>
+          <defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs>
+        </svg>
+        <div class="in" id="nextIn"><span class="lbl">Prossima partita</span><p>Caricamento…</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" style="padding-bottom:0"><div class="wrap">
+    <div class="head"><h2>Comunicazioni ufficiali</h2><a class="btn btn-l" href="#comunicazioni">Tutte</a></div>
+    <div class="grid g2" id="newsHome"></div>
+  </div></div>
+
+  <div class="band" style="padding-bottom:0"><div class="wrap">
+    <div class="head"><h2>Dai social</h2><div class="row"><a class="btn btn-l" href="https://www.instagram.com/fcsanmiguel2025/" target="_blank" rel="noopener">Instagram</a><button type="button" class="btn-l" id="galPrev" aria-label="Post più recenti">&lsaquo;</button><button type="button" class="btn-l" id="galNext" aria-label="Post meno recenti">&rsaquo;</button></div></div>
+    <div class="posts" id="gal"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap grid g2" style="align-items:start">
+    <div>
+      <div class="head"><h2>Ultima partita</h2><a class="btn btn-l" href="#partite">Tutte le partite</a></div>
+      <div id="lastMatch"></div>
+    </div>
+    <div>
+      <div class="head"><h2>Classifica</h2><a class="btn btn-l" href="#classifica">Completa</a></div>
+      <div class="scroll" id="miniTable"></div>
+    </div>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="wrap grid g2" style="align-items:start">
+    <div>
+      <div class="head"><h2>Bomber</h2><a class="btn btn-l" href="#classifica">Tutti i marcatori</a></div>
+      <div class="bars" id="topScorers"></div>
+    </div>
+    <div>
+      <div class="head"><h2>Seguici</h2></div>
+      <div class="grid" id="socialHome"></div>
+    </div>
+  </div></div>
+
+  <div class="band spons" id="sponsBox"><div class="wrap">
+    <p class="lb">Partner ufficiali</p>
+    <div class="sp" id="sponsList"></div>
+  </div></div>
+</section>
+
+<!-- PARTITE -->
+<section data-view="partite">
+  <div class="band"><div class="wrap">
+    <h1 style="margin-bottom:6px">Partite</h1>
+    <p class="mute" style="margin:0 0 16px" id="partiteSub"></p>
+    <div class="seg" role="group" aria-label="Mostra">
+      <button type="button" id="segRis" aria-pressed="true">Risultati</button>
+      <button type="button" id="segCal" aria-pressed="false">Prossime partite</button>
+    </div>
+    <div class="grid" id="matchList"></div>
+  </div></div>
+</section>
+
+<!-- CLASSIFICA -->
+<section data-view="classifica">
+  <div class="band"><div class="wrap">
+    <h1 style="margin-bottom:6px">Classifica</h1>
+    <p class="mute" style="margin:0 0 18px" id="girTxt"></p>
+    <div class="scroll"><table id="fullTable"></table></div>
+    <p class="small mute" style="margin-top:8px">Pt punti · G giocate · V vinte · N pareggiate · P perse · F gol fatti · S gol subiti · DR differenza reti</p>
+    <p class="small mute agg" id="fonte"></p>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <div class="head"><h2>Marcatori della squadra</h2><span class="mute small" id="golTot"></span></div>
+    <div class="bars" id="allScorers"></div>
+  </div></div>
+</section>
+
+<!-- ROSA -->
+<section data-view="rosa">
+  <div class="band"><div class="wrap">
+    <h1>La rosa</h1>
+    <p class="mute" id="rosaSub"></p>
+    <div id="rosaList"></div>
+  </div></div>
+</section>
+
+<!-- COMUNICAZIONI -->
+<section data-view="comunicazioni">
+  <div class="band"><div class="wrap" style="max-width:760px">
+    <h1 style="margin-bottom:6px">Comunicazioni ufficiali</h1>
+    <p class="mute" style="margin:0 0 20px">Gli avvisi della società per giocatori e tifosi. Le più recenti compaiono anche in home.</p>
+    <div class="grid" id="newsAll"></div>
+  </div></div>
+</section>
+
+<!-- SHOP -->
+<section data-view="shop">
+  <div class="band hero"><div class="wrap" style="display:block">
+    <h1>Shop San Miguel</h1>
+    <p style="font-size:18px;max-width:48ch;margin:10px 0 0;color:#d8d2c6">Scegli i prodotti e invia la richiesta: ti ricontattiamo per conferma, pagamento e consegna. Nessun pagamento online.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="grid g3" id="prodList"></div>
+    <div class="cart">
+      <div class="head"><h2>La tua richiesta</h2><span class="tot" id="tot"></span></div>
+      <div id="cartLines"></div>
+      <form id="orderForm" class="order" novalidate>
+        <div><label for="fNome">Nome e cognome</label><input id="fNome" autocomplete="name" required></div>
+        <div><label for="fTel">Telefono</label><input id="fTel" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        <div><label for="fRitiro">Consegna</label><select id="fRitiro"></select></div>
+        <div class="full"><label for="fNote">Note (facoltative)</label><textarea id="fNote" rows="3"></textarea></div>
+        <label class="check full" for="fOk"><input type="checkbox" id="fOk" required> <span>Acconsento a essere ricontattato per questa richiesta. I dati servono solo a gestire l'ordine.</span></label>
+        <div class="full row"><button class="btn-o" type="submit">Prepara la richiesta</button><span class="mute small" id="formMsg" role="status"></span></div>
+      </form>
+      <div id="doneBox" style="margin-top:20px"></div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fbrand"><span class="logo"><img src="img/logo.png" alt=""></span><div><b>FC San Miguel</b><span id="fTorneo">Serie C girone B · Calcio a 7 · Bergamo Tornei</span></div></div>
+  <div class="fcols">
+    <div><h4>La squadra</h4><ul>
+      <li><a href="#partite">Partite e risultati</a></li><li><a href="#classifica">Classifica e marcatori</a></li>
+      <li><a href="#rosa">Rosa</a></li><li><a href="#comunicazioni">Comunicazioni ufficiali</a></li><li><a href="#shop">Shop</a></li></ul></div>
+    <div><h4>Campo di casa</h4><ul><li id="fCampo"></li></ul></div>
+    <div><h4>Seguici</h4><ul id="footSocial"></ul></div>
+  </div>
+  <div class="fbot"><span class="tm"><img src="img/logo.png" alt=""><span id="copy">© 2026 FC San Miguel</span></span><span>Tutti i diritti riservati</span></div>
+</div></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pallone" viewBox="-12 -12 24 24"><circle r="11" fill="#fff"/><g><path d="M-5.14 1.42L-5.90 0.70L-6.61 -0.05L-7.25 -0.79L-7.80 -1.51L-8.54 -1.22L-9.20 -0.90L-9.76 -0.58L-10.21 -0.26L-10.30 0.79L-10.29 1.86L-10.17 2.91L-9.95 3.91L-9.43 4.71L-8.80 5.48L-8.08 6.19L-7.29 6.83L-6.79 6.62L-6.22 6.34L-5.57 5.99L-4.89 5.59L-5.03 4.62L-5.12 3.58L-5.16 2.50ZM-5.14 1.42L-5.90 0.70L-6.61 -0.05L-7.25 -0.79L-7.80 -1.51L-7.57 -2.59L-7.26 -3.66L-6.86 -4.70L-6.41 -5.67L-5.48 -6.07L-4.48 -6.41L-3.42 -6.69L-2.36 -6.90L-1.72 -6.26L-1.05 -5.55L-0.37 -4.78L0.30 -3.97L-0.04 -2.98L-0.40 -1.93L-0.75 -0.87L-1.09 0.19L-2.13 0.50L-3.18 0.82L-4.19 1.13ZM-4.89 5.59L-5.57 5.99L-6.22 6.34L-6.79 6.62L-7.29 6.83L-6.95 7.59L-6.52 8.30L-6.03 8.91L-5.49 9.42L-4.50 9.91L-3.45 10.30L-2.36 10.59L-1.27 10.76L-0.68 10.62L-0.07 10.35L0.54 9.98L1.13 9.52L0.69 9.01L0.23 8.40L-0.23 7.70L-0.67 6.93L-1.75 6.70L-2.84 6.39L-3.89 6.02ZM1.67 3.59L2.75 3.46L3.83 3.29L4.86 3.08L5.83 2.84L6.38 3.54L6.87 4.22L7.29 4.86L7.63 5.43L7.16 6.36L6.60 7.25L5.96 8.06L5.29 8.77L4.31 9.10L3.28 9.34L2.20 9.48L1.13 9.52L0.69 9.01L0.23 8.40L-0.23 7.70L-0.67 6.93L-0.09 6.19L0.51 5.37L1.10 4.50ZM1.67 3.59L2.75 3.46L3.83 3.29L4.86 3.08L5.83 2.84L6.27 1.83L6.66 0.78L6.98 -0.28L7.22 -1.32L6.63 -2.20L5.96 -3.08L5.23 -3.93L4.46 -4.72L3.47 -4.61L2.43 -4.44L1.36 -4.23L0.30 -3.97L-0.04 -2.98L-0.40 -1.93L-0.75 -0.87L-1.09 0.19L-0.40 1.05L0.30 1.93L1.00 2.78ZM-10.21 -0.26L-10.30 0.79L-10.29 1.86L-10.17 2.91L-9.95 3.91L-10.07 4.16L-10.08 4.39L-10.01 4.57L-9.92 4.75L-10.24 4.01L-10.52 3.20L-10.75 2.34L-10.91 1.43L-11.00 0.28L-10.97 -0.86L-10.82 -1.97L-10.58 -3.00L-10.53 -3.17L-10.48 -3.35L-10.42 -3.51L-10.30 -3.65L-10.44 -2.85L-10.47 -2.00L-10.39 -1.13ZM-7.96 -6.99L-7.44 -7.75L-6.84 -8.44L-6.17 -9.05L-5.45 -9.55L-4.50 -10.01L-3.49 -10.38L-2.44 -10.64L-1.39 -10.78L-1.02 -10.61L-0.63 -10.33L-0.24 -9.94L0.15 -9.46L-0.48 -8.95L-1.13 -8.35L-1.76 -7.66L-2.36 -6.90L-3.42 -6.69L-4.48 -6.41L-5.48 -6.07L-6.41 -5.67L-6.90 -6.09L-7.33 -6.46L-7.69 -6.76ZM-7.96 -6.99L-7.44 -7.75L-6.84 -8.44L-6.17 -9.05L-5.45 -9.55L-5.50 -9.52L-5.56 -9.49L-5.62 -9.46L-5.68 -9.42L-6.54 -8.84L-7.40 -8.14L-8.22 -7.31L-8.96 -6.38L-9.51 -5.52L-9.97 -4.66L-10.32 -3.81L-10.58 -3.00L-10.53 -3.17L-10.48 -3.35L-10.42 -3.51L-10.30 -3.65L-9.87 -4.56L-9.32 -5.43L-8.68 -6.25ZM-7.21 8.30L-6.80 8.65L-6.33 9.00L-5.80 9.35L-5.21 9.69L-4.01 10.24L-2.74 10.65L-1.44 10.91L-0.18 11.00L0.26 11.00L0.67 10.98L1.06 10.95L1.41 10.91L0.74 10.98L0.06 11.00L-0.62 10.94L-1.27 10.76L-2.36 10.59L-3.45 10.30L-4.50 9.91L-5.49 9.42L-5.96 9.23L-6.40 8.95L-6.81 8.64ZM-1.39 -10.78L-1.02 -10.61L-0.63 -10.33L-0.24 -9.94L0.15 -9.46L1.22 -9.26L2.31 -8.97L3.36 -8.58L4.36 -8.11L5.11 -8.23L5.82 -8.27L6.46 -8.22L7.03 -8.09L6.75 -8.56L6.39 -8.94L5.97 -9.24L5.54 -9.51L4.55 -10.01L3.49 -10.43L2.40 -10.74L1.29 -10.92L0.62 -10.98L-0.06 -11.00L-0.74 -10.95ZM7.63 5.43L7.16 6.36L6.60 7.25L5.96 8.06L5.29 8.77L5.41 9.11L5.48 9.35L5.49 9.50L5.45 9.55L6.20 9.09L6.92 8.55L7.62 7.93L8.26 7.26L8.92 6.43L9.50 5.54L9.99 4.61L10.37 3.68L10.42 3.51L10.44 3.33L10.34 3.12L10.14 2.87L9.66 3.57L9.07 4.24L8.39 4.87ZM7.22 -1.32L6.63 -2.20L5.96 -3.08L5.23 -3.93L4.46 -4.72L4.50 -5.66L4.50 -6.55L4.46 -7.38L4.36 -8.11L5.11 -8.23L5.82 -8.27L6.46 -8.22L7.03 -8.09L7.84 -7.35L8.59 -6.52L9.24 -5.62L9.79 -4.69L9.97 -3.90L10.05 -3.05L10.02 -2.18L9.89 -1.30L9.36 -1.32L8.73 -1.33L8.01 -1.33ZM10.14 2.87L10.34 3.12L10.44 3.33L10.42 3.51L10.37 3.68L10.61 2.90L10.80 2.06L10.94 1.19L11.00 0.28L10.97 -0.84L10.82 -1.95L10.58 -3.02L10.24 -4.02L10.16 -4.20L10.09 -4.39L9.99 -4.56L9.79 -4.69L9.97 -3.90L10.05 -3.05L10.02 -2.18L9.89 -1.30L10.11 -0.26L10.22 0.81L10.24 1.86Z" fill="none" stroke="#1a1a1a" stroke-width=".45" stroke-linejoin="round"/><path d="M-5.14 1.42L-5.16 2.50L-5.12 3.58L-5.03 4.62L-4.89 5.59L-3.89 6.02L-2.84 6.39L-1.75 6.70L-0.67 6.93L-0.09 6.19L0.51 5.37L1.10 4.50L1.67 3.59L1.00 2.78L0.30 1.93L-0.40 1.05L-1.09 0.19L-2.13 0.50L-3.18 0.82L-4.19 1.13ZM-7.80 -1.51L-8.54 -1.22L-9.20 -0.90L-9.76 -0.58L-10.21 -0.26L-10.39 -1.13L-10.47 -2.00L-10.44 -2.85L-10.30 -3.65L-9.87 -4.56L-9.32 -5.43L-8.68 -6.25L-7.96 -6.99L-7.69 -6.76L-7.33 -6.46L-6.90 -6.09L-6.41 -5.67L-6.86 -4.70L-7.26 -3.66L-7.57 -2.59ZM-7.29 6.83L-8.08 6.19L-8.80 5.48L-9.43 4.71L-9.95 3.91L-10.07 4.16L-10.08 4.39L-10.01 4.57L-9.92 4.75L-9.40 5.72L-8.76 6.65L-8.02 7.53L-7.21 8.30L-6.81 8.64L-6.40 8.95L-5.96 9.23L-5.49 9.42L-6.03 8.91L-6.52 8.30L-6.95 7.59ZM-5.45 -9.55L-4.50 -10.01L-3.49 -10.38L-2.44 -10.64L-1.39 -10.78L-0.74 -10.95L-0.06 -11.00L0.62 -10.98L1.29 -10.92L0.71 -10.98L0.08 -11.00L-0.59 -10.98L-1.30 -10.92L-2.49 -10.71L-3.64 -10.38L-4.71 -9.94L-5.68 -9.42L-5.62 -9.46L-5.56 -9.49L-5.50 -9.52ZM5.83 2.84L6.38 3.54L6.87 4.22L7.29 4.86L7.63 5.43L8.39 4.87L9.07 4.24L9.66 3.57L10.14 2.87L10.24 1.86L10.22 0.81L10.11 -0.26L9.89 -1.30L9.36 -1.32L8.73 -1.33L8.01 -1.33L7.22 -1.32L6.98 -0.28L6.66 0.78L6.27 1.83ZM1.13 9.52L0.54 9.98L-0.07 10.35L-0.68 10.62L-1.27 10.76L-0.62 10.94L0.06 11.00L0.74 10.98L1.41 10.91L2.46 10.72L3.51 10.43L4.51 10.03L5.45 9.55L5.49 9.50L5.48 9.35L5.41 9.11L5.29 8.77L4.31 9.10L3.28 9.34L2.20 9.48ZM0.30 -3.97L-0.37 -4.78L-1.05 -5.55L-1.72 -6.26L-2.36 -6.90L-1.76 -7.66L-1.13 -8.35L-0.48 -8.95L0.15 -9.46L1.22 -9.26L2.31 -8.97L3.36 -8.58L4.36 -8.11L4.46 -7.38L4.50 -6.55L4.50 -5.66L4.46 -4.72L3.47 -4.61L2.43 -4.44L1.36 -4.23ZM5.54 -9.51L5.97 -9.24L6.39 -8.94L6.75 -8.56L7.03 -8.09L7.84 -7.35L8.59 -6.52L9.24 -5.62L9.79 -4.69L9.99 -4.56L10.09 -4.39L10.16 -4.20L10.24 -4.02L9.84 -4.91L9.34 -5.81L8.73 -6.69L8.03 -7.52L7.42 -8.12L6.80 -8.65L6.17 -9.11Z" fill="#111" stroke="#111" stroke-width=".45" stroke-linejoin="round"/><path d="M7.2 -8.3A11 11 0 0 1 -8.3 7.2A9.6 9.6 0 0 0 7.2 -8.3Z" fill="#000" opacity=".12" transform="rotate(180)"/></g><circle r="11" fill="none" stroke="#111" stroke-width=".9"/></symbol></svg>
+
+<dialog class="foto" id="fotoDlg"><img id="fotoImg" alt="" src="img/logo.png"><button type="button" id="fotoX" aria-label="Chiudi">&times;</button></dialog>
+
+<nav class="tabs" aria-label="Sezioni">
+  <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="#partite" data-tab="partite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Partite</a>
+  <a href="#classifica" data-tab="classifica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Classifica</a>
+  <a href="#rosa" data-tab="rosa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3l4 2 4-2 5 4-3 4-2-1v11H8V10l-2 1-3-4z"/></svg>Rosa</a>
+  <a href="#shop" data-tab="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</a>
+</nav>
+
+<script src="config.js"></script>
+<script>
+{
+const C = window.CFG || {};
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img = p => /^img\/[A-Za-z0-9_./-]+\.(png|jpe?g|gif|webp)$/.test(p || '') && !p.includes('..') ? p : '';
+const eur = n => '€ ' + Number(n).toLocaleString('it-IT', {maximumFractionDigits: 2});
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
+};
+const col = C.colori || {}, rs = document.documentElement.style;
+for (const [k, v] of [['--k', col.nero], ['--o', col.oro], ['--v', col.verde], ['--r', col.rosso]]) if (v) rs.setProperty(k, v);
+const NOI = C.squadra || 'FC San Miguel';
+if (C.torneo) $('#torneoTxt').textContent = C.torneo;
+
+/* date */
+const parseD = s => { const [y, m, d] = String(s || '').split('-').map(Number); return y ? new Date(y, m - 1, d) : null };
+const oggi = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()) };
+const fData = (s, o = {weekday: 'short', day: 'numeric', month: 'long'}) => { const d = parseD(s); return d ? d.toLocaleDateString('it-IT', o) : '' };
+const corto = n => String(n || '').replace(/^FC San Miguel 2025$/, 'San Miguel');
+
+/* campo a strisce */
+$('#stripes').innerHTML = Array.from({length: 10}, (_, i) => `<rect x="${i * 60}" y="0" width="60" height="340" fill="${i % 2 ? '#0b5a2c' : '#0e6634'}"/>`).join('');
+
+/* avvisi e social (da config) */
+const safeUrl = u => /^(https?:\/\/|#[a-z]+$)/.test(u || '') ? u : '';
+const news = [...(C.comunicazioni || C.news || [])].sort((a, b) => String(b.data).localeCompare(String(a.data)));
+const newsCard = n => {
+  const u = safeUrl(n.link?.url), ext = u && !u.startsWith('#');
+  return `<article class="card news${n.importante ? ' imp' : ''}"><div class="meta">${n.importante ? '<span class="tipo">Importante</span>' : n.tipo ? `<span class="tipo">${esc(n.tipo)}</span>` : ''}<time datetime="${esc(n.data)}">${esc(fData(n.data, {day: 'numeric', month: 'long', year: 'numeric'}))}</time></div><h3 style="margin-top:8px">${esc(n.titolo)}</h3><p>${esc(n.testo)}</p>${u ? `<a class="lk" href="${esc(u)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(n.link.testo || 'Apri')}</a>` : ''}</article>`;
+};
+const homeNews = [...news.filter(n => n.importante), ...news.filter(n => !n.importante)].slice(0, 2);
+$('#newsHome').innerHTML = homeNews.map(newsCard).join('') || '<div class="empty">Nessuna comunicazione per ora.</div>';
+$('#newsAll').innerHTML = news.map(newsCard).join('') || '<div class="empty">Nessuna comunicazione per ora.</div>';
+const ultima = news[0]?.data || '';
+const segnaLette = () => { store.set('sm-letto', ultima); $('#bellDot').hidden = true };
+$('#bellDot').hidden = !ultima || store.get('sm-letto', '') >= ultima;
+
+/* sponsor */
+const sps = (C.sponsor || []).filter(x => x.nome);
+$('#sponsList').innerHTML = sps.map(x => { const u = safeUrl(x.url), sc = Math.min(2, Math.max(.5, Number(x.scala) || 1)), inner = img(x.logo) || /^img\/[A-Za-z0-9_./-]+\.svg$/.test(x.logo || '') ? `<img src="${esc(x.logo)}" alt="${esc(x.nome)}" data-s="${sc}" loading="lazy">` : esc(x.nome);
+  return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>` : `<span>${inner}</span>` }).join('');
+$('#sponsBox').hidden = !sps.length;
+/* loghi di forme diverse con lo stesso peso visivo: i larghi piu bassi, i quadrati piu alti */
+document.querySelectorAll('#sponsList img').forEach(im => { const fit = () => { if (!im.naturalWidth) return; const r = im.naturalWidth / im.naturalHeight; im.style.height = `calc(var(--base) * ${(Number(im.dataset.s) || 1) * Math.min(1, 1.15 / Math.sqrt(r))})` }; im.complete ? fit() : im.addEventListener('load', fit) });
+
+/* foto a tutto schermo */
+const dlg = $('#fotoDlg');
+const apriFoto = (src, alt) => { $('#fotoImg').src = src; $('#fotoImg').alt = alt; dlg.showModal() };
+$('#fotoX').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close() });
+
+/* mappe */
+const mapsUrl = c => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((C.campi || {})[c] || (c + ', Bergamo'));
+const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>';
+const mapLink = (c, t = 'Come arrivare') => c ? `<a class="maplink" href="${esc(mapsUrl(c))}" target="_blank" rel="noopener">${pin}${esc(t)}</a>` : '';
+const icons = {
+  Instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>',
+  TikTok: '<path d="M14 3v11a4 4 0 1 1-4-4M14 3c0 3 2 5 5 5"/>',
+  Facebook: '<path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/>',
+  WhatsApp: '<path d="M4 20l1.5-4.5A8 8 0 1 1 8.5 18.5z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1 0-2.5-1.5-2.5-2.5l1-1-1-2z"/>',
+  Bergamo: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/>'
+};
+const icon = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${icons[Object.keys(icons).find(k => n.includes(k))] || icons.Instagram}</svg>`;
+const bt = C.bergamoTornei || {};
+const soc = [...(C.social || []).filter(s => s.url), bt.squadra && {nome: 'Bergamo Tornei', handle: 'Pagina ufficiale della squadra', url: bt.squadra}].filter(Boolean);
+$('#socialHome').innerHTML = soc.map(s => `<a class="soc" href="${esc(s.url)}" target="_blank" rel="noopener"><span class="ic">${icon(s.nome)}</span><span><b>${esc(s.nome)}</b><span class="mute small">${esc(s.handle)}</span></span></a>`).join('');
+$('#footSocial').innerHTML = soc.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${icon(s.nome)}${esc(s.nome)}</a></li>`).join('');
+const casa = Object.keys(C.campi || {}).find(k => k.toLowerCase().replace(/[^a-z]/g, '') === String(C.campo || '').toLowerCase().replace(/[^a-z]/g, '')) || C.campo;
+$('#fCampo').innerHTML = casa ? `<a href="${esc(mapsUrl(casa))}" target="_blank" rel="noopener">${pin}${esc(C.campo)}</a>` : '';
+$('#copy').textContent = `© ${Math.max(2026, new Date().getFullYear())} ${C.squadra || 'FC San Miguel'}${C.marchioRegistrato ? '®' : ''}`;
+if (C.torneo) $('#fTorneo').textContent = C.torneo.split(' · ')[0] + ' · Calcio a 7 · Bergamo Tornei';
+
+/* ---------- dati del torneo ---------- */
+const team = (t, us, side) => `<div class="tm ${side}${us ? ' us' : ''}">${img(t.badge) ? `<img class="badge" src="${esc(img(t.badge))}" alt="">` : ''}<span>${esc(corto(t.nome))}</span></div>`;
+const pallone = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pallone" width="24" height="24"/></svg>';
+const balls = n => `<span class="ball" aria-label="${n} gol">${pallone.repeat(Math.min(n, 6))}</span>${n > 6 ? ` ×${n}` : n > 1 ? ` ×${n}` : ''}`;
+const cards = ev => {
+  let s = '';
+  for (const [k, v] of Object.entries(ev || {})) {
+    if (/ammon|giall/i.test(k)) s += '<span class="yc" title="Ammonizione"></span>'.repeat(v);
+    else if (/espul|ross/i.test(k)) s += '<span class="rc" title="Espulsione"></span>'.repeat(v);
+  }
+  return s;
+};
+const matchCard = (p, open, conFoto = true) => {
+  const us = p.inCasa;
+  const sc = p.stato === 'giocata' ? `<div class="sc">${esc(p.punteggio.replace(/\s/g, ''))}<small><span class="chip ${esc(p.esito)}" style="min-width:24px;height:22px;font-size:13px">${esc(p.esito)}</span></small></div>`
+    : `<div class="sc">${esc(p.ora || 'vs')}<small>${esc(p.data ? fData(p.data, {day: 'numeric', month: 'short'}) : '')}</small></div>`;
+  const head = `<div class="mh"><span>${esc(p.giornata)}ª giornata · ${esc(fData(p.data))}${p.stato === 'giocata' && p.ora ? ' · ' + esc(p.ora) : ''}</span><span>${us ? 'Casa' : 'Trasferta'}</span></div>
+    <div class="ml">${team(p.casa, us, 'a')}${sc}${team(p.ospite, !us, 'b')}</div>`;
+  if (p.stato !== 'giocata') return `<div class="match"><div style="padding:14px 16px;display:grid;gap:8px">${head}<div class="wh"><span class="small mute">${esc(p.campo || 'Campo da definire')}</span>${mapLink(p.campo)}</div></div></div>`;
+  const li = a => a.length ? a.map(x => `<li>${balls(x.gol)} <span>${esc(x.nome)}</span></li>`).join('') : '<li class="mute">Nessuno</li>';
+  const form = (p.formazione || []).map(g => `<li>${esc(g.nome)} ${cards(g.eventi)}</li>`).join('') || '<li class="mute">Non disponibile</li>';
+  return `<details class="match"${open ? ' open' : ''}><summary>${head}<span class="tog"><span class="o">Vedi marcatori e formazione</span><span class="c">Chiudi dettagli</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+    <div class="det">
+      ${conFoto && foto(p) ? `<img class="ft" src="${esc(foto(p))}" alt="Foto di fine partita" loading="lazy">` : ''}
+      <div><h4>Gol San Miguel</h4><ul>${li(p.marcatoriNoi || [])}</ul></div>
+      <div><h4>Gol ${esc(corto(us ? p.ospite.nome : p.casa.nome))}</h4><ul>${li(p.marcatoriLoro || [])}</ul></div>
+      <div><h4>In campo (${(p.formazione || []).length})</h4><ul>${form}</ul></div>
+      <div><h4>Campo</h4><p style="margin:0">${esc(p.campo)}</p>${mapLink(p.campo)}<p style="margin:4px 0 0"><a class="more" href="${esc(p.url)}" target="_blank" rel="noopener">Vedi su Bergamo Tornei</a></p></div>
+    </div></details>`;
+};
+const tableHTML = (rows, full) => `<thead><tr><th>#</th><th class="n">Squadra</th><th>Pt</th><th>G</th>${full ? '<th>V</th><th>N</th><th>P</th><th>F</th><th>S</th><th>DR</th>' : '<th>DR</th>'}</tr></thead><tbody>${rows.map(r =>
+  `<tr${r.noi ? ' class="us"' : ''}><td>${esc(r.pos)}</td><td class="n"><div>${img(r.badge) ? `<img src="${esc(img(r.badge))}" alt="">` : ''}${esc(corto(r.squadra))}</div></td><td class="pt">${esc(r.pt)}</td><td>${esc(r.g)}</td>${full ? `<td>${esc(r.v)}</td><td>${esc(r.n)}</td><td>${esc(r.p)}</td><td>${esc(r.f)}</td><td>${esc(r.s)}</td>` : ''}<td>${r.dr > 0 ? '+' : ''}${esc(r.dr)}</td></tr>`).join('')}</tbody>`;
+const scorerBars = (list, max) => list.map(r => `<div class="bar"><span class="nm">${esc(r.nome)}<small>${esc(r.presenze || 0)} ${r.presenze === 1 ? 'presenza' : 'presenze'}${r.posMarcatoriGirone ? ` · ${esc(r.posMarcatoriGirone)}° nel girone` : ''}</small></span><span class="tr"><i style="width:${Math.max(4, r.gol / max * 100)}%"></i></span><b>${esc(r.gol)}</b></div>`).join('');
+
+let partiteMode = 'ris';
+const foto = p => img((C.fotoPartite || {})[p.giornata]);
+const render = D => {
+  const P = D.partite || [], giocate = P.filter(p => p.stato === 'giocata'), future = P.filter(p => p.stato === 'da giocare');
+  const me = (D.classifica || []).find(r => r.noi);
+  const agg = D.aggiornato ? new Date(D.aggiornato) : null;
+  $('#fonte').innerHTML = `Dati ufficiali da <a href="${esc(D.fonte || bt.squadra)}" target="_blank" rel="noopener">Bergamo Tornei</a>${agg && !isNaN(agg) ? `, aggiornati il ${esc(agg.toLocaleDateString('it-IT', {day: 'numeric', month: 'long'}))} alle ${esc(agg.toLocaleTimeString('it-IT', {hour: '2-digit', minute: '2-digit'}))}` : ''}.`;
+
+  /* numeri chiave */
+  if (me) $('#kpis').innerHTML = [[me.pos + '°', 'in classifica'], [me.pt, 'punti'], [`${me.v}-${me.n}-${me.p}`, 'V-N-P'], [me.f, 'gol fatti']]
+    .map(([v, l]) => `<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  const last5 = giocate.slice(-5);
+  $('#formHome').innerHTML = last5.length ? `<span class="small" style="color:#cfc9bd;margin-right:4px">Ultime ${last5.length}:</span>` + last5.map(p => `<span class="chip ${esc(p.esito)}" title="${esc(p.punteggio)}">${esc(p.esito)}</span>`).join('') : '';
+
+  /* prossima partita */
+  const t0 = oggi();
+  const next = future.find(p => { const d = parseD(p.data); return !d || d >= t0 });
+  if (next) {
+    const d = parseD(next.data), gg = d ? Math.round((d - t0) / 864e5) : null;
+    const bw = t => `<div class="t"><span class="bw">${img(t.badge) ? `<img src="${esc(img(t.badge))}" alt="">` : ''}</span>${esc(corto(t.nome))}</div>`;
+    $('#nextIn').innerHTML = `<span class="lbl">Prossima partita · ${esc(next.giornata)}ª giornata</span>
+      <div class="vs">${bw(next.casa)}<div class="mid">${esc(next.ora || 'vs')}</div>${bw(next.ospite)}</div>
+      <div class="when"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>${esc(fData(next.data, {weekday: 'long', day: 'numeric', month: 'long'}))}</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>${esc(next.campo)}</span></div>
+      ${gg != null ? `<div class="count">${gg === 0 ? 'Si gioca oggi' : gg === 1 ? 'Domani' : `Mancano ${gg} giorni`} · ${next.inCasa ? 'in casa' : 'in trasferta'}</div>` : ''}
+      ${next.campo ? `<div class="mapbtn"><a class="btn" href="${esc(mapsUrl(next.campo))}" target="_blank" rel="noopener">${pin.replace('<svg', '<svg width="20" height="20"')}Indicazioni per il campo</a></div>` : ''}`;
+  } else $('#nextIn').innerHTML = '<span class="lbl">Prossima partita</span><p style="font-size:18px">Nessuna partita in calendario.</p>';
+
+  /* ultima partita */
+  const last = giocate[giocate.length - 1];
+  $('#lastMatch').innerHTML = last ? matchCard(last, false, false) : '<div class="empty">Ancora nessuna partita giocata.</div>';
+
+  /* galleria */
+  const ig = (C.social || []).find(x => /instagram/i.test(x.nome))?.url || 'https://www.instagram.com/fcsanmiguel2025/';
+  const gal = (C.post || []).map(x => {
+    const m = x.giornata ? P.find(p => p.giornata === x.giornata && p.stato === 'giocata') : null;
+    const f = img(x.foto) || (x.giornata ? img((C.fotoPartite || {})[x.giornata]) : '');
+    const t = x.testo || (m ? `Full time ${x.giornata}ª giornata: ${corto(m.casa.nome)} ${m.punteggio.replace(/\s/g, '')} ${corto(m.ospite.nome)}` : '');
+    return f && t ? {d: x.data, f, t, u: /^https:\/\/(www\.)?instagram\.com\//.test(x.url || '') ? x.url : ig} : null;
+  }).filter(Boolean).sort((a, b) => String(b.d).localeCompare(String(a.d)));
+  $('#gal').innerHTML = gal.map(g => `<a class="post" href="${esc(g.u)}" target="_blank" rel="noopener"><img src="${esc(g.f)}" alt="" loading="lazy"><div><time datetime="${esc(g.d)}">${esc(fData(g.d, {day: 'numeric', month: 'long', year: 'numeric'}))}</time><b>${esc(g.t)}</b></div></a>`).join('');
+  const step = d => { const el = $('#gal'); el.scrollBy({left: d * el.clientWidth * .8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}) };
+  $('#galPrev').onclick = () => step(-1); $('#galNext').onclick = () => step(1);
+  $('#gal').onkeydown = e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1) };
+  $('#gal').tabIndex = 0;
+
+  /* classifica */
+  const cl = D.classifica || [];
+  const mi = cl.findIndex(r => r.noi);
+  const mini = cl.filter((r, i) => i < 4 || Math.abs(i - mi) <= 1);
+  $('#miniTable').innerHTML = cl.length ? `<table>${tableHTML(mini, false)}</table>` : '<div class="empty">Classifica non disponibile.</div>';
+  $('#fullTable').innerHTML = tableHTML(cl, true);
+  $('#girTxt').textContent = [D.squadra?.girone, 'stagione ' + (C.stagione || '')].filter(Boolean).join(' · ');
+
+  /* marcatori */
+  const rosa = D.rosa || [];
+  for (const p of rosa) { const n = (C.numeri || {})[p.nome]; if (n != null) p.numero = n }
+  const sc = rosa.filter(r => r.gol > 0).sort((a, b) => b.gol - a.gol || a.presenze - b.presenze);
+  const max = sc[0]?.gol || 1;
+  $('#topScorers').innerHTML = scorerBars(sc.slice(0, 5), max) || '<div class="empty">Nessun gol ancora.</div>';
+  $('#allScorers').innerHTML = scorerBars(sc, max) || '<div class="empty">Nessun gol ancora.</div>';
+  $('#golTot').textContent = me ? `${me.f} gol in ${me.g} partite` : '';
+
+  /* partite */
+  $('#partiteSub').textContent = `${giocate.length} giocate · ${future.length} da giocare`;
+  const drawList = () => {
+    $('#segRis').setAttribute('aria-pressed', partiteMode === 'ris');
+    $('#segCal').setAttribute('aria-pressed', partiteMode === 'cal');
+    const rest = p => `<div class="rest">${esc(p.giornata)}ª giornata · turno di riposo</div>`;
+    const list = partiteMode === 'ris'
+      ? [...P].filter(p => p.stato === 'giocata' || (p.stato === 'riposo' && p.giornata < (last?.giornata || 0))).reverse()
+      : P.filter(p => p.stato === 'da giocare' || (p.stato === 'riposo' && p.giornata > (last?.giornata || 0)));
+    $('#matchList').innerHTML = list.map(p => p.stato === 'riposo' ? rest(p) : matchCard(p, false)).join('') || '<div class="empty">Nessuna partita.</div>';
+  };
+  $('#segRis').onclick = () => { partiteMode = 'ris'; drawList() };
+  $('#segCal').onclick = () => { partiteMode = 'cal'; drawList() };
+  drawList();
+
+  /* rosa */
+  const ruoli = ['Portiere', 'Difensore', 'Centrocampista', 'Attaccante'];
+  const plur = {Portiere: 'Portieri', Difensore: 'Difensori', Centrocampista: 'Centrocampisti', Attaccante: 'Attaccanti'};
+  const altri = [...new Set(rosa.map(p => p.ruolo))].filter(r => !ruoli.includes(r));
+  const hasN = p => p.numero !== null && p.numero !== undefined;
+  $('#rosaSub').textContent = [`${rosa.length} giocatori`, C.stagione && `stagione ${C.stagione}`, C.campo && `in casa a ${C.campo}`].filter(Boolean).join(' · ');
+  const stat = p => {
+    const ev = p.eventi || {}, y = Object.entries(ev).filter(([k]) => /ammon|giall/i.test(k)).reduce((s, [, v]) => s + v, 0);
+    return `<span><strong>${esc(p.presenze || 0)}</strong> ${p.presenze === 1 ? 'presenza' : 'presenze'}</span><span><strong>${esc(p.gol || 0)}</strong> gol</span>${y ? `<span>${'<span class="yc"></span> '.repeat(y)}</span>` : ''}`;
+  };
+  $('#rosaList').innerHTML = [...ruoli, ...altri].map(r => {
+    const g = rosa.filter(p => p.ruolo === r).sort((a, b) => (hasN(a) ? a.numero : 999) - (hasN(b) ? b.numero : 999));
+    if (!g.length) return '';
+    return `<h3 class="ruolo">${esc(plur[r] || r)}</h3><div class="grid g3">${g.map(p => {
+      const slug = (C.fotoRosa || {})[p.nome], av = slug && /^[a-z0-9-]+$/.test(slug) ? `img/rosa/${slug}.jpg` : '';
+      const nome = `<span><b>${esc(p.nome)}${p.nome === C.capitano ? '<span class="cap" title="Capitano">C</span>' : ''}</b><span class="st">${stat(p)}</span></span>`;
+      return av ? `<button type="button" class="pl ph" data-foto="img/rosa/full/${esc(slug)}.jpg" data-nome="${esc(p.nome)}" aria-label="${esc(p.nome)}: vedi la foto"><span class="av"><img src="${esc(av)}" alt="" loading="lazy">${hasN(p) ? `<span>${esc(p.numero)}</span>` : ''}</span>${nome}</button>`
+        : `<div class="pl"><span class="num"${hasN(p) ? '' : ' style="opacity:.5"'}>${hasN(p) ? esc(p.numero) : '–'}</span>${nome}</div>`;
+    }).join('')}</div>`;
+  }).join('') + ((D.staff || []).length ? `<h3 class="ruolo">Staff</h3><div class="grid g3">${D.staff.map(s =>
+    `<div class="pl"><span class="num"><svg viewBox="0 0 24 24" width="26" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span><b>${esc(s.nome)}</b><span class="st">${esc(s.ruolo)}</span></span></div>`).join('')}</div>` : '');
+};
+
+$('#rosaList').addEventListener('click', e => { const b = e.target.closest('[data-foto]'); if (b) apriFoto(b.dataset.foto, b.dataset.nome) });
+
+fetch('dati.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json() }).then(render).catch(() => {
+  const msg = `<div class="empty">Dati del torneo non disponibili. Li trovi su <a href="${esc(bt.squadra || 'https://www.bergamotornei.com')}" target="_blank" rel="noopener">bergamotornei.com</a>.</div>`;
+  for (const id of ['#nextIn', '#lastMatch', '#miniTable', '#matchList', '#rosaList', '#topScorers', '#allScorers']) $(id).innerHTML = msg;
+});
+
+/* ---------- shop ---------- */
+const sigla = 'SM';
+const fill = c => c === 'nero' ? 'var(--k)' : c === 'bianco' ? '#f7f7f5' : 'var(--o)';
+const trim = c => c === 'nero' ? 'var(--o)' : 'var(--k)';
+const tric = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w / 3}" height="${h}" fill="var(--v)"/><rect x="${x + w / 3}" y="${y}" width="${w / 3}" height="${h}" fill="#fff"/><rect x="${x + 2 * w / 3}" y="${y}" width="${w / 3}" height="${h}" fill="var(--r)"/>`;
+const art = (t, c) => {
+  const f = fill(c), tr = trim(c), st = c === 'bianco' ? 'stroke="#c9c4ba" stroke-width="2"' : '';
+  const shade = '<path d="M60 22 V108 H86 V48 L96 54 L106 36 L82 20 Q74 28 60 28 Z" fill="#000" opacity=".14"/>';
+  if (t === 'maglia') return `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="112" rx="34" ry="4" fill="#0003"/>
+    <path d="M38 18 L50 13 Q60 24 70 13 L82 18 L106 36 L96 54 L86 48 V108 H34 V48 L24 54 L14 36 Z" fill="${f}" ${st}/>${shade}
+    <path d="M50 13 Q60 24 70 13" fill="none" stroke="${tr}" stroke-width="4"/>
+    <path d="M14 36 L24 54 M106 36 L96 54" stroke="${tr}" stroke-width="5"/>
+    ${tric(34, 96, 52, 5)}
+    <text x="60" y="78" text-anchor="middle" fill="${tr}" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="28">10</text></svg>`;
+  if (t === 'felpa') return `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="112" rx="36" ry="4" fill="#0003"/>
+    <path d="M42 20 Q60 2 78 20 L84 22 L106 44 L98 100 H86 L84 58 V108 H36 V58 L34 100 H22 L14 44 L36 22 Z" fill="${f}" ${st}/>${shade}
+    <path d="M44 22 Q60 38 76 22" fill="none" stroke="${tr}" stroke-width="3"/>
+    <path d="M42 80 H78 L74 96 H46 Z" fill="#ffffff18"/>
+    <text x="60" y="70" text-anchor="middle" fill="${tr}" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="13">SAN MIGUEL</text>
+    ${tric(36, 102, 48, 6)}</svg>`;
+  if (t === 'sciarpa') return `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="110" rx="40" ry="4" fill="#0003"/>
+    <g transform="rotate(-28 60 60)"><rect x="6" y="46" width="108" height="28" rx="3" fill="${f}"/>
+    ${tric(14, 46, 18, 28)}${tric(88, 46, 18, 28)}
+    <text x="60" y="66" text-anchor="middle" fill="${tr}" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="14">SAN MIGUEL</text>
+    <path d="M6 74 v8 M10 74 v8 M14 74 v8 M18 74 v8 M102 74 v8 M106 74 v8 M110 74 v8 M114 74 v8 M6 46 v-8 M10 46 v-8 M14 46 v-8 M18 46 v-8 M102 46 v-8 M106 46 v-8 M110 46 v-8 M114 46 v-8" stroke="${f}" stroke-width="2"/></g></svg>`;
+  if (t === 'cappello') return `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="96" rx="44" ry="6" fill="#0003"/>
+    <path d="M22 78 Q22 30 60 30 Q98 30 98 78 Z" fill="${f}"/>
+    <path d="M60 30 Q98 30 98 78 H70 Q72 46 60 30" fill="#000" opacity=".18"/>
+    <path d="M14 80 Q60 66 112 82 Q100 94 60 90 Q24 90 14 80 Z" fill="var(--o)"/>
+    <circle cx="60" cy="30" r="4" fill="var(--o)"/><text x="54" y="66" text-anchor="middle" fill="var(--o)" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="20">${sigla}</text></svg>`;
+  return `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="112" rx="24" ry="4" fill="#0003"/>
+    <rect x="50" y="8" width="20" height="14" rx="3" fill="var(--k)"/><rect x="40" y="20" width="40" height="90" rx="14" fill="${f}"/>
+    <rect x="62" y="24" width="14" height="82" rx="7" fill="#000" opacity=".12"/><rect x="40" y="50" width="40" height="30" fill="var(--k)"/>
+    <text x="60" y="71" text-anchor="middle" fill="var(--o)" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="17">${sigla}</text></svg>`;
+};
+const prods = C.prodotti || [];
+let cart = store.get('sm-cart', []).filter(l => prods.some(p => p.id === l.id));
+$('#prodList').innerHTML = prods.map(p => `
+  <article class="prod" data-id="${esc(p.id)}">
+    <div class="img${img(p.foto) ? ' ph' + (p.fondo === 'scuro' ? ' scuro' : '') : ''}">${img(p.foto) ? `<img src="${esc(img(p.foto))}" alt="${esc(p.nome)}" loading="lazy">` : art(p.tipo, p.colore)}</div>
+    <div class="body">
+      <div><h3>${esc(p.nome)}</h3><div class="price">${eur(p.prezzo)}</div>${p.descrizione ? `<p class="ds">${esc(p.descrizione)}</p>` : ''}</div>
+      <div class="opts">
+        ${p.taglie && p.taglie.length ? `<div><label for="t-${esc(p.id)}">Taglia</label><select id="t-${esc(p.id)}">${p.taglie.map(t => `<option>${esc(t)}</option>`).join('')}</select></div>` : '<div><label>Taglia</label><div class="uni">Unica</div></div>'}
+        <div><label for="q-${esc(p.id)}">Quantità</label><input id="q-${esc(p.id)}" type="number" min="1" max="20" value="1" inputmode="numeric"></div>
+        ${p.personalizza ? `<div><label for="pn-${esc(p.id)}">Nome sulla maglia</label><input id="pn-${esc(p.id)}" maxlength="14" placeholder="Facoltativo"></div>
+        <div><label for="pk-${esc(p.id)}">Numero</label><input id="pk-${esc(p.id)}" type="number" min="0" max="99" inputmode="numeric"></div>` : ''}
+      </div>
+      <button class="btn-o add" type="button">Aggiungi alla richiesta</button>
+    </div>
+  </article>`).join('');
+const drawCart = () => {
+  store.set('sm-cart', cart);
+  const tot = cart.reduce((s, l) => s + (prods.find(p => p.id === l.id)?.prezzo || 0) * l.q, 0);
+  $('#tot').textContent = cart.length ? 'Totale indicativo ' + eur(tot) : '';
+  $('#cartLines').innerHTML = cart.length ? cart.map((l, i) => {
+    const p = prods.find(x => x.id === l.id);
+    const det = [l.t && 'taglia ' + l.t, l.nome && 'nome ' + l.nome, l.num !== '' && l.num != null && 'n. ' + l.num].filter(Boolean).join(' · ');
+    return `<div class="line"><span><b>${esc(l.q)} × ${esc(p.nome)}</b><br><span class="mute small">${esc(det || '—')} · ${eur(p.prezzo * l.q)}</span></span><button type="button" data-rm="${i}" aria-label="Togli ${esc(p.nome)}">Togli</button></div>`;
+  }).join('') : '<div class="empty">Aggiungi uno o più prodotti qui sopra.</div>';
+};
+$('#prodList').addEventListener('click', e => {
+  const b = e.target.closest('.add'); if (!b) return;
+  const card = b.closest('.prod'), id = card.dataset.id, v = s => card.querySelector(s)?.value ?? '';
+  cart.push({id, q: Math.min(20, Math.max(1, parseInt(v('#q-' + id)) || 1)), t: v('#t-' + id), nome: v('#pn-' + id).trim(), num: v('#pk-' + id)});
+  drawCart();
+  b.textContent = 'Aggiunto'; setTimeout(() => b.textContent = 'Aggiungi alla richiesta', 1400);
+});
+$('#cartLines').addEventListener('click', e => { const i = e.target.dataset.rm; if (i == null) return; cart.splice(+i, 1); drawCart() });
+const ord = C.ordini || {};
+$('#fRitiro').innerHTML = (ord.ritiro || ['Ritiro al campo']).map(r => `<option>${esc(r)}</option>`).join('');
+const draft = store.get('sm-form', {});
+for (const k of ['fNome', 'fTel', 'fRitiro', 'fNote']) if (draft[k]) $('#' + k).value = draft[k];
+$('#orderForm').addEventListener('input', () => { const d = {}; for (const k of ['fNome', 'fTel', 'fRitiro', 'fNote']) d[k] = $('#' + k).value; store.set('sm-form', d) });
+$('#orderForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const msg = $('#formMsg'), n = $('#fNome').value.trim(), tel = $('#fTel').value.trim();
+  if (!cart.length) { msg.textContent = 'Aggiungi almeno un prodotto.'; return }
+  if (!n || tel.replace(/\D/g, '').length < 6) { msg.textContent = 'Scrivi nome e un numero di telefono valido.'; return }
+  if (!$('#fOk').checked) { msg.textContent = 'Serve il consenso per essere ricontattato.'; return }
+  msg.textContent = '';
+  const tot = cart.reduce((s, l) => s + prods.find(p => p.id === l.id).prezzo * l.q, 0);
+  const righe = cart.map(l => { const p = prods.find(x => x.id === l.id); return `- ${l.q} × ${p.nome}${l.t ? ', taglia ' + l.t : ''}${l.nome ? ', nome ' + l.nome : ''}${l.num !== '' && l.num != null ? ', n. ' + l.num : ''} (${eur(p.prezzo * l.q)})` }).join('\n');
+  const testo = `Richiesta ordine ${NOI}\n\n${righe}\n\nTotale indicativo: ${eur(tot)}\nNome: ${n}\nTelefono: ${tel}\nConsegna: ${$('#fRitiro').value}` + ($('#fNote').value.trim() ? `\nNote: ${$('#fNote').value.trim()}` : '');
+  const waNum = String(ord.whatsapp || '').replace(/\D/g, '');
+  const wa = /^\d{10,15}$/.test(waNum) && /[1-9]/.test(waNum.slice(2)) ? `https://wa.me/${waNum}?text=${encodeURIComponent(testo)}` : '';
+  const igSoc = (C.social || []).find(x => /instagram\.com\/[A-Za-z0-9_.]+/.test(x.url || ''));
+  const ig = !wa && igSoc ? 'https://ig.me/m/' + igSoc.url.match(/instagram\.com\/([A-Za-z0-9_.]+)/)[1] : '';
+  const mail = ord.email ? `mailto:${encodeURIComponent(ord.email)}?subject=${encodeURIComponent('Richiesta ordine ' + NOI)}&body=${encodeURIComponent(testo)}` : '';
+  $('#doneBox').innerHTML = `<div class="done"><h3>Richiesta pronta</h3>
+    <p style="margin:6px 0 0">${wa ? 'Inviala con WhatsApp: il messaggio è già scritto, devi solo premere invio.' : ig ? 'Copia il testo e mandacelo in un messaggio su Instagram.' : 'Copia il testo e mandacelo.'} L'ordine vale solo dopo la nostra conferma.</p>
+    <pre id="ordTxt"></pre>
+    <div class="row">${wa ? `<a class="btn btn-o" href="${esc(wa)}" target="_blank" rel="noopener">Invia su WhatsApp</a>` : ''}${ig ? `<a class="btn btn-o" href="${esc(ig)}" target="_blank" rel="noopener" id="igBtn">Copia e apri Instagram</a>` : ''}
+    <button class="btn-l" type="button" id="copyBtn">Copia il testo</button>${mail ? `<a class="btn btn-l" href="${esc(mail)}">Invia per email</a>` : ''}</div>
+    ${ord.email ? `<p class="small" style="margin:10px 0 0">Email: ${esc(ord.email)}</p>` : ''}
+    <button class="btn-l" type="button" id="newBtn" style="margin-top:14px">Svuota e ricomincia</button></div>`;
+  $('#ordTxt').textContent = testo;
+  $('#doneBox').scrollIntoView({behavior: 'smooth', block: 'start'});
+  if ($('#igBtn')) $('#igBtn').addEventListener('click', () => { try { navigator.clipboard.writeText(testo) } catch {} });
+  $('#copyBtn').onclick = async () => { try { await navigator.clipboard.writeText(testo); $('#copyBtn').textContent = 'Copiato' } catch { $('#copyBtn').textContent = 'Seleziona il testo e copialo' } };
+  $('#newBtn').onclick = () => { cart = []; drawCart(); $('#doneBox').innerHTML = ''; $('#fNote').value = ''; $('#fOk').checked = false };
+});
+drawCart();
+
+/* ---------- navigazione ---------- */
+const views = ['home', 'partite', 'classifica', 'rosa', 'shop', 'comunicazioni'];
+const show = () => {
+  let h = location.hash.slice(1); if (h === 'avvisi') h = 'comunicazioni';
+  const v = views.includes(h) ? h : 'home';
+  if (v === 'comunicazioni') segnaLette();
+  v === 'comunicazioni' ? $('#bell').setAttribute('aria-current', 'page') : $('#bell').removeAttribute('aria-current');
+  document.querySelectorAll('[data-view]').forEach(s => s.classList.toggle('on', s.dataset.view === v));
+  document.querySelectorAll('[data-tab]').forEach(a => a.dataset.tab === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  window.scrollTo(0, 0);
+};
+addEventListener('hashchange', show); show();
+
+/* ---------- installazione ---------- */
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+let deferred = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#installBtn').hidden = false });
+$('#installBtn').addEventListener('click', async () => {
+  if (deferred) { deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; $('#installBtn').hidden = true }
+  else $('#iosHint').classList.add('show');
+});
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (ios && !standalone) $('#installBtn').hidden = false;
+$('#iosClose').addEventListener('click', () => $('#iosHint').classList.remove('show'));
+if ('serviceWorker' in navigator && location.protocol !== 'file:') { try { navigator.serviceWorker.register('sw.js').catch(() => {}) } catch {} }
+}
+</script>
+</body>
+</html>
