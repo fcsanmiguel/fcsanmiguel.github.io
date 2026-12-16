@@ -1,6 +1,6 @@
 // Service worker: fa funzionare l'app anche senza rete.
 // Quando cambi i file, aumenta il numero di versione qui sotto.
-const VERSIONE = 'squadra-v19';
+const VERSIONE = 'squadra-v20';
 const FILE = ['./', './index.html', './config.js', './manifest.json', './dati.json', './img/logo.png',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './img/foto/cena.jpg',
@@ -9,7 +9,7 @@ const FILE = ['./', './index.html', './config.js', './manifest.json', './dati.js
   './img/shop/tshirt.jpg',
   './img/shop/cappello.jpg',
   './img/shop/berretto.jpg',
-  './img/sponsor/bianco/sport24.png', './img/sponsor/bianco/faraona.png', './img/sponsor/bianco/grucar.png', './img/sponsor/bianco/pavem.png', './img/sponsor/bianco/tecnograff.png'];
+  './img/sponsor/bianco/sport24.png', './img/sponsor/bianco/faraona.png', './img/sponsor/bianco/grucar.png', './img/sponsor/bianco/pavem.png', './img/sponsor/bianco/tecnograff.png', './img/sponsor/bianco/blade.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSIONE).then(c => c.addAll(FILE)).then(() => self.skipWaiting()));
