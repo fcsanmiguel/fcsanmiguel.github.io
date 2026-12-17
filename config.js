@@ -147,6 +147,10 @@ window.CFG = {
     { id: "cappello", nome: "Cappello con visiera", prezzo: 10, foto: "img/shop/cappello.jpg",
       descrizione: "Nero, con la scritta San Miguel Futbol Club ricamata.", taglie: [] },
     { id: "berretto", nome: "Berretto invernale", prezzo: 10, foto: "img/shop/berretto.jpg",
-      descrizione: "Nero in maglia, con la toppa dello stemma sul risvolto.", taglie: [] }
+      descrizione: "Nero in maglia, con la toppa dello stemma sul risvolto.", taglie: [] },
+    // Bundle: il prezzo barrato è la somma dei prodotti in "include", calcolata da sola
+    { id: "bundle", nome: "Bundle San Miguel", prezzo: 70, foto: "img/shop/bundle.jpg",
+      descrizione: "Tutto il kit insieme: felpa, t-shirt, cappello e berretto.",
+      include: ["felpa", "tshirt", "cappello", "berretto"] }
   ]
 };

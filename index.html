@@ -161,6 +161,13 @@ tr.us td.n div{color:var(--ot)}
 .prod .body{padding:14px;display:grid;gap:10px;flex:1;align-content:start}
 .prod .price{font:800 28px "Barlow Condensed",sans-serif;color:var(--ot)}
 .opts{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:8px}
+.opts.tre{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 80px}
+.prod .img{position:relative}
+.prod.bundle{outline:2px solid var(--o);outline-offset:-2px}
+.prod .kit{position:absolute;top:12px;left:12px;background:var(--o);color:var(--k);font:800 15px/1 "Barlow Condensed",sans-serif;letter-spacing:1px;text-transform:uppercase;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.prod .price s{color:var(--mute);font-weight:600;font-size:22px;margin-right:4px;text-decoration-thickness:2px}
+.prod .save{display:inline-block;vertical-align:5px;margin-left:8px;background:var(--o);color:var(--k);font:700 14px/1 Barlow,sans-serif;padding:5px 9px;border-radius:999px}
+@media(min-width:760px){.prod.bundle{grid-column:1/-1;flex-direction:row}.prod.bundle .img{flex:0 0 56%}.prod.bundle .body{align-content:center;padding:24px 28px}.prod.bundle h3{font-size:30px}}
 .cart{border-top:3px solid var(--o);margin-top:36px;padding-top:24px}
 .line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .line button{min-height:40px;padding:6px 12px;background:var(--card);color:var(--ink)}
@@ -692,14 +699,17 @@ const art = (t, c) => {
     <text x="60" y="71" text-anchor="middle" fill="var(--o)" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="17">${sigla}</text></svg>`;
 };
 const prods = C.prodotti || [];
+const inc = p => (p.include || []).map(id => prods.find(x => x.id === id)).filter(Boolean);
+const pieno = p => inc(p).reduce((s, x) => s + x.prezzo, 0);
+const breve = x => x.nome.split(' ')[0];
 let cart = store.get('sm-cart', []).filter(l => prods.some(p => p.id === l.id));
 $('#prodList').innerHTML = prods.map(p => `
-  <article class="prod" data-id="${esc(p.id)}">
-    <div class="img${img(p.foto) ? ' ph' + (p.fondo === 'scuro' ? ' scuro' : '') : ''}">${img(p.foto) ? `<img src="${esc(img(p.foto))}" alt="${esc(p.nome)}" loading="lazy">` : art(p.tipo, p.colore)}</div>
+  <article class="prod${p.include ? ' bundle' : ''}" data-id="${esc(p.id)}">
+    <div class="img${img(p.foto) ? ' ph' + (p.fondo === 'scuro' ? ' scuro' : '') : ''}">${img(p.foto) ? `<img src="${esc(img(p.foto))}" alt="${esc(p.nome)}" loading="lazy">` : art(p.tipo, p.colore)}${p.include ? '<span class="kit">Kit completo</span>' : ''}</div>
     <div class="body">
-      <div><h3>${esc(p.nome)}</h3><div class="price">${eur(p.prezzo)}</div>${p.descrizione ? `<p class="ds">${esc(p.descrizione)}</p>` : ''}</div>
-      <div class="opts">
-        ${p.taglie && p.taglie.length ? `<div><label for="t-${esc(p.id)}">Taglia</label><select id="t-${esc(p.id)}">${p.taglie.map(t => `<option>${esc(t)}</option>`).join('')}</select></div>` : '<div><label>Taglia</label><div class="uni">Unica</div></div>'}
+      <div><h3>${esc(p.nome)}</h3><div class="price">${pieno(p) > p.prezzo ? `<s>${eur(pieno(p))}</s> ` : ''}${eur(p.prezzo)}${pieno(p) > p.prezzo ? `<span class="save">Risparmi ${eur(pieno(p) - p.prezzo)}</span>` : ''}</div>${p.descrizione ? `<p class="ds">${esc(p.descrizione)}</p>` : ''}</div>
+      <div class="opts${p.include && inc(p).filter(x => x.taglie && x.taglie.length).length > 1 ? ' tre' : ''}">
+        ${p.include ? inc(p).filter(x => x.taglie && x.taglie.length).map(x => `<div><label for="t-${esc(p.id)}-${esc(x.id)}">Taglia ${esc(breve(x).toLowerCase())}</label><select id="t-${esc(p.id)}-${esc(x.id)}" data-lab="${esc(breve(x).toLowerCase())}">${x.taglie.map(t => `<option>${esc(t)}</option>`).join('')}</select></div>`).join('') : p.taglie && p.taglie.length ? `<div><label for="t-${esc(p.id)}">Taglia</label><select id="t-${esc(p.id)}">${p.taglie.map(t => `<option>${esc(t)}</option>`).join('')}</select></div>` : '<div><label>Taglia</label><div class="uni">Unica</div></div>'}
         <div><label for="q-${esc(p.id)}">Quantità</label><input id="q-${esc(p.id)}" type="number" min="1" max="20" value="1" inputmode="numeric"></div>
         ${p.personalizza ? `<div><label for="pn-${esc(p.id)}">Nome sulla maglia</label><input id="pn-${esc(p.id)}" maxlength="14" placeholder="Facoltativo"></div>
         <div><label for="pk-${esc(p.id)}">Numero</label><input id="pk-${esc(p.id)}" type="number" min="0" max="99" inputmode="numeric"></div>` : ''}
@@ -713,14 +723,15 @@ const drawCart = () => {
   $('#tot').textContent = cart.length ? 'Totale indicativo ' + eur(tot) : '';
   $('#cartLines').innerHTML = cart.length ? cart.map((l, i) => {
     const p = prods.find(x => x.id === l.id);
-    const det = [l.t && 'taglia ' + l.t, l.nome && 'nome ' + l.nome, l.num !== '' && l.num != null && 'n. ' + l.num].filter(Boolean).join(' · ');
+    const det = [l.t && (p.include ? 'taglie ' : 'taglia ') + l.t, l.nome && 'nome ' + l.nome, l.num !== '' && l.num != null && 'n. ' + l.num].filter(Boolean).join(' · ');
     return `<div class="line"><span><b>${esc(l.q)} × ${esc(p.nome)}</b><br><span class="mute small">${esc(det || '—')} · ${eur(p.prezzo * l.q)}</span></span><button type="button" data-rm="${i}" aria-label="Togli ${esc(p.nome)}">Togli</button></div>`;
   }).join('') : '<div class="empty">Aggiungi uno o più prodotti qui sopra.</div>';
 };
 $('#prodList').addEventListener('click', e => {
   const b = e.target.closest('.add'); if (!b) return;
   const card = b.closest('.prod'), id = card.dataset.id, v = s => card.querySelector(s)?.value ?? '';
-  cart.push({id, q: Math.min(20, Math.max(1, parseInt(v('#q-' + id)) || 1)), t: v('#t-' + id), nome: v('#pn-' + id).trim(), num: v('#pk-' + id)});
+  const sel = [...card.querySelectorAll('select[data-lab]')];
+  cart.push({id, q: Math.min(20, Math.max(1, parseInt(v('#q-' + id)) || 1)), t: sel.length ? sel.map(s => s.dataset.lab + ' ' + s.value).join(', ') : v('#t-' + id), nome: v('#pn-' + id).trim(), num: v('#pk-' + id)});
   drawCart();
   b.textContent = 'Aggiunto'; setTimeout(() => b.textContent = 'Aggiungi alla richiesta', 1400);
 });
@@ -738,7 +749,7 @@ $('#orderForm').addEventListener('submit', e => {
   if (!$('#fOk').checked) { msg.textContent = 'Serve il consenso per essere ricontattato.'; return }
   msg.textContent = '';
   const tot = cart.reduce((s, l) => s + prods.find(p => p.id === l.id).prezzo * l.q, 0);
-  const righe = cart.map(l => { const p = prods.find(x => x.id === l.id); return `- ${l.q} × ${p.nome}${l.t ? ', taglia ' + l.t : ''}${l.nome ? ', nome ' + l.nome : ''}${l.num !== '' && l.num != null ? ', n. ' + l.num : ''} (${eur(p.prezzo * l.q)})` }).join('\n');
+  const righe = cart.map(l => { const p = prods.find(x => x.id === l.id); return `- ${l.q} × ${p.nome}${p.include ? ' (' + inc(p).map(x => breve(x).toLowerCase()).join(', ') + ')' : ''}${l.t ? (p.include ? ', taglie ' : ', taglia ') + l.t : ''}${l.nome ? ', nome ' + l.nome : ''}${l.num !== '' && l.num != null ? ', n. ' + l.num : ''} (${eur(p.prezzo * l.q)})` }).join('\n');
   const testo = `Richiesta ordine ${NOI}\n\n${righe}\n\nTotale indicativo: ${eur(tot)}\nNome: ${n}\nTelefono: ${tel}\nConsegna: ${$('#fRitiro').value}` + ($('#fNote').value.trim() ? `\nNote: ${$('#fNote').value.trim()}` : '');
   const waNum = String(ord.whatsapp || '').replace(/\D/g, '');
   const wa = /^\d{10,15}$/.test(waNum) && /[1-9]/.test(waNum.slice(2)) ? `https://wa.me/${waNum}?text=${encodeURIComponent(testo)}` : '';

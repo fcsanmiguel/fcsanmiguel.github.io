@@ -1,10 +1,10 @@
 // Service worker: fa funzionare l'app anche senza rete.
 // Quando cambi i file, aumenta il numero di versione qui sotto.
-const VERSIONE = 'squadra-v20';
+const VERSIONE = 'squadra-v21';
 const FILE = ['./', './index.html', './config.js', './manifest.json', './dati.json', './img/logo.png',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './img/foto/cena.jpg',
-  './img/shop/banner.jpg',
+  './img/shop/banner.jpg', './img/shop/bundle.jpg',
   './img/shop/felpa.jpg',
   './img/shop/tshirt.jpg',
   './img/shop/cappello.jpg',
