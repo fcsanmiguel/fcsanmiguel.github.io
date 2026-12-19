@@ -96,7 +96,7 @@ window.CFG = {
     { nome: "Tecnograff", logo: "img/sponsor/bianco/tecnograff.png", url: "" },
     { nome: "Grucar", logo: "img/sponsor/bianco/grucar.png", url: "" },
     { nome: "Pavem 2000", logo: "img/sponsor/bianco/pavem.png", url: "", scala: 0.85 },
-    { nome: "Sport24", logo: "img/sponsor/bianco/sport24.png", url: "", scala: 1.2 },
+    { nome: "Sport24", logo: "img/sponsor/bianco/sport24.png", url: "", scala: 1.35 },
     { nome: "Blade Informatica", logo: "img/sponsor/bianco/blade.png", url: "" }
   ],
 
